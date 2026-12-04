@@ -51,7 +51,7 @@ export function ObjectsOverlay({ imageUrl, objects, active, onSelect }: {
               style={{ left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${(x1 - x0) * 100}%`, height: `${(y1 - y0) * 100}%`, borderColor: color }}
             >
               <span
-                className="absolute -left-[3px] -top-[3px] flex items-center gap-1 rounded-br-md rounded-tl-md px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white shadow"
+                className="absolute -left-[3px] -top-[3px] flex items-center gap-1 whitespace-nowrap rounded-br-md rounded-tl-md px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white shadow"
                 style={{ background: color }}
               >
                 {o.index} · {t.categories[o.category]}{o.is_confident ? "" : "?"} {pct(o.confidence)}

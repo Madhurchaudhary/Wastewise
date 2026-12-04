@@ -14,6 +14,7 @@ class HealthResponse(BaseModel):
     detector_loaded: bool = False          # multi-object detection (optional; classification works without it)
     detector_name: str | None = None
     detector_error: str | None = None
+    inference_threads: int | None = None   # ONNX Runtime intra-op threads (CPU quota aware)
 
 
 class ModelInfo(BaseModel):

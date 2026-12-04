@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .runtime import inference_threads
+
 log = logging.getLogger("wastewise.model")
 
 
@@ -99,7 +101,7 @@ class ModelRegistry:
                 if card.get("onnx_sha256") and card["onnx_sha256"] != digest:
                     raise RuntimeError("model file checksum does not match model_card.json")
                 opts = ort.SessionOptions()
-                opts.intra_op_num_threads = max(1, min(4, os.cpu_count() or 1))
+                opts.intra_op_num_threads = inference_threads()
                 opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
                 sess = ort.InferenceSession(str(onnx_path), sess_options=opts, providers=["CPUExecutionProvider"])
                 head = dict(np.load(d / "gradcam_head.npz"))

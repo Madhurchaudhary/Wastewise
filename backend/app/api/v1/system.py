@@ -6,6 +6,7 @@ from starlette.concurrency import run_in_threadpool
 from ...config import Settings, get_settings
 from ...database.supabase_client import SupabaseError, SupabaseGateway
 from ...ml.detector import detector_registry
+from ...ml.runtime import inference_threads
 from ...ml.model_loader import LoadedModel, registry
 from ...schemas.system import HealthResponse, ModelInfo
 from ...services import history_service
@@ -33,6 +34,7 @@ async def health(response: Response, settings: Settings = Depends(get_settings))
         "model_version": m.version if m else None,
         "supabase_configured": settings.supabase_configured,
         "environment": settings.environment,
+        "inference_threads": inference_threads(),
         "detector_loaded": detector_registry.detector is not None,
         "detector_name": detector_registry.detector.name if detector_registry.detector else None,
         "detector_error": (detector_registry.error if settings.environment != "production"

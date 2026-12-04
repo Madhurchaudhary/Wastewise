@@ -19,7 +19,6 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-import os
 import threading
 import time
 from dataclasses import dataclass
@@ -30,6 +29,7 @@ from PIL import Image
 
 from .inference import predict
 from .model_loader import LoadedModel
+from .runtime import inference_threads
 
 log = logging.getLogger("wastewise.detector")
 
@@ -309,7 +309,7 @@ class DetectorRegistry:
                 if card.get("queries_sha256") and _sha256(q_path) != card["queries_sha256"]:
                     raise RuntimeError("query embeddings checksum does not match detector_card.json")
                 opts = ort.SessionOptions()
-                opts.intra_op_num_threads = max(1, min(4, os.cpu_count() or 1))
+                opts.intra_op_num_threads = inference_threads()
                 opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
                 sess = ort.InferenceSession(str(onnx_path), sess_options=opts, providers=["CPUExecutionProvider"])
                 q = np.load(q_path)
