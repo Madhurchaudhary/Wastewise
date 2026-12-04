@@ -20,8 +20,8 @@ import time
 import urllib.request
 from pathlib import Path
 
-BUNDLE_URL = "https://github.com/Madhurchaudhary/Wastewise/archive/21a6650d12e8b901b6ffb568c13c6f0b3bc33588.tar.gz"
-BUNDLE_SHA256 = "ef484c46b7ef5b31db5fa49f7b34968fe7e21e972f919c33e22110d413cc7290"
+BUNDLE_URL = "https://github.com/Madhurchaudhary/Wastewise/archive/48f6bff44fa241d5dbaab3cb210d2449e524f846.tar.gz"
+BUNDLE_SHA256 = "02764a137d55808e6c0dfda3991435529bf5c343d623567b9dcc6bcc1dbfffc9"
 TARGET = Path(tempfile.gettempdir()) / f"wastewise-{BUNDLE_SHA256[:16]}"
 
 _lock = threading.Lock()
