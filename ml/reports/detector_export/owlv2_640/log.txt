@@ -1,16 +1,16 @@
   if attn_weights.size() != (bsz * self.num_heads, tgt_len, src_len):
   if attn_output.size() != (bsz * self.num_heads, tgt_len, self.head_dim):
 WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
-{'image': 'bottle_can_paper.jpg', 'ms_fp32': 1105, 'ms_int8': 622, 'max_abs_logit_diff_fp32': 0.0027341842651367188, 'top10_logit_diff_int8': 8.221080780029297, 'top10_box_diff_int8': 0.2267305850982666, 'top10_same_query_int8': 7}
-{'image': 'desk_ewaste.jpg', 'ms_fp32': 1056, 'ms_int8': 576, 'max_abs_logit_diff_fp32': 0.0012273788452148438, 'top10_logit_diff_int8': 6.613319396972656, 'top10_box_diff_int8': 0.07065808773040771, 'top10_same_query_int8': 8}
-{'image': 'kitchen_mixed.jpg', 'ms_fp32': 1066, 'ms_int8': 583, 'max_abs_logit_diff_fp32': 0.0009469985961914062, 'top10_logit_diff_int8': 1.7799792289733887, 'top10_box_diff_int8': 0.050842106342315674, 'top10_same_query_int8': 10}
-{'image': 'street_litter.jpg', 'ms_fp32': 1059, 'ms_int8': 579, 'max_abs_logit_diff_fp32': 0.0014295578002929688, 'top10_logit_diff_int8': 13.989286422729492, 'top10_box_diff_int8': 0.03979325294494629, 'top10_same_query_int8': 7}
+{'image': 'bottle_can_paper.jpg', 'ms_fp32': 1697, 'ms_int8': 1135, 'max_abs_logit_diff_fp32': 0.0026178359985351562, 'top10_logit_diff_int8': 7.420473098754883, 'top10_box_diff_int8': 0.23246628046035767, 'top10_same_query_int8': 8, 'prob_corr_int8_fp32': 0.6369302068726058, 'quantized_excluded_nodes': 9}
+{'image': 'desk_ewaste.jpg', 'ms_fp32': 1685, 'ms_int8': 1128, 'max_abs_logit_diff_fp32': 0.001308441162109375, 'top10_logit_diff_int8': 6.506021499633789, 'top10_box_diff_int8': 0.07167339324951172, 'top10_same_query_int8': 9, 'prob_corr_int8_fp32': 0.5992757275968256, 'quantized_excluded_nodes': 9}
+{'image': 'kitchen_mixed.jpg', 'ms_fp32': 1756, 'ms_int8': 1197, 'max_abs_logit_diff_fp32': 0.0008859634399414062, 'top10_logit_diff_int8': 1.7050409317016602, 'top10_box_diff_int8': 0.048898160457611084, 'top10_same_query_int8': 10, 'prob_corr_int8_fp32': 0.8580943128603825, 'quantized_excluded_nodes': 9}
+{'image': 'street_litter.jpg', 'ms_fp32': 1677, 'ms_int8': 1116, 'max_abs_logit_diff_fp32': 0.0010852813720703125, 'top10_logit_diff_int8': 11.684928894042969, 'top10_box_diff_int8': 0.03611457347869873, 'top10_same_query_int8': 7, 'prob_corr_int8_fp32': 0.7024245293954312, 'quantized_excluded_nodes': 9}
 {
  "variant": "owlv2_640",
  "model": "google/owlv2-base-patch16-ensemble",
  "size": 640,
  "resize": "pad",
  "n_queries": 72,
- "onnx_int8_mb": 96.3,
+ "onnx_int8_mb": 104.5,
  "images": 4
 }
