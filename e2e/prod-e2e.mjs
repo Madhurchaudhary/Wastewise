@@ -28,7 +28,8 @@ const SB_URL = process.env.SUPABASE_URL;
 const SB_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 const EMAIL = process.env.E2E_EMAIL;
 const OUT = process.env.OUT_DIR;
-const PHOTO = path.resolve("ml/reports/samples/user_photo_input.jpg");
+// The project owner's photo: a PET bottle, crumpled paper and a crushed can (also the multi-object fixture).
+const PHOTO = path.resolve("ml/detection/fixtures/bottle_can_paper.jpg");
 // Random per-run password, never printed or stored.
 const PASSWORD = `Ww1-${randomBytes(18).toString("base64url")}`;
 const LINK_WAIT = Number(process.env.LINK_WAIT_SECONDS ?? 1500);
@@ -102,6 +103,7 @@ try {
     const r = await context.request.get(`${BASE}/api/v1/health`);
     const b = await r.json();
     assert(r.ok() && b.status === "ok" && b.model_loaded, `health ${r.status()} ${JSON.stringify(b)}`);
+    assert(b.detector_loaded, `multi-object detector not loaded: ${JSON.stringify(b)}`);
     return b;
   });
 
@@ -182,6 +184,9 @@ try {
     results.facts.guidance_lists = Object.fromEntries(
       ["segregation", "disposal", "recycling", "safety", "common_mistakes", "environment"].map((f) => [f, body.guidance?.[f]?.en]));
     results.facts.image_url = body.image_url;
+    results.facts.objects = (body.objects ?? []).map((o) => ({ index: o.index, category: o.category, confidence: o.confidence,
+      is_confident: o.is_confident, item: o.item, matched_query: o.matched_query, box: o.box }));
+    results.facts.detection = body.detection;
     assert(body.image_saved && body.image_url, "image was not saved");
     return facts;
   });
@@ -198,7 +203,20 @@ try {
     return { why_it_matters: bullets, list_lengths: Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.length])) };
   });
 
+  await step("multi-object: bottle, paper and can each detected and labelled", async () => {
+    const objs = results.facts.objects ?? [];
+    const cats = objs.map((o) => o.category).sort();
+    assert(results.facts.detection?.available, `detection unavailable: ${JSON.stringify(results.facts.detection)}`);
+    assert(JSON.stringify(cats) === JSON.stringify(["metal", "paper_cardboard", "plastic"]), `object categories ${JSON.stringify(cats)}`);
+    await page.getByTestId("objects-overlay").waitFor({ timeout: 20_000 });
+    const cards = await page.getByTestId("object-card").count();
+    assert(cards === objs.length, `object cards ${cards} != ${objs.length}`);
+    return { categories: cats, cards, detector_ms: results.facts.detection.inference_time_ms,
+             objects: objs.map((o) => `${o.category} ${o.confidence.toFixed(2)} (${o.matched_query})`) };
+  });
+
   await step("Grad-CAM heatmap rendered", async () => {
+    await page.getByRole("tab", { name: "Heatmap" }).click();   // the Objects tab is selected first
     const img = page.getByAltText("Grad-CAM heatmap over the uploaded image");
     await img.waitFor();
     const w = await img.evaluate((el) => el.naturalWidth);
@@ -227,7 +245,11 @@ try {
     const r = await apiGet("/history?page=1&page_size=10");
     const b = await r.json();
     assert(r.ok() && b.items.some((i) => i.id === pred.id), "prediction missing from /history");
-    return { total: b.total };
+    const row = b.items.find((i) => i.id === pred.id);
+    assert(row.object_count === (results.facts.objects ?? []).length, `history object_count ${row.object_count}`);
+    const d = await (await apiGet(`/history/${pred.id}`)).json();
+    assert((d.objects ?? []).length === row.object_count && d.objects.every((o) => o.guidance?.bin), "history detail objects/guidance missing");
+    return { total: b.total, object_count: row.object_count };
   });
 
   await step("Analytics reflect the scan", async () => {
