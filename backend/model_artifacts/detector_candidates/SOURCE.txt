@@ -1,0 +1,1 @@
+Source: https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0 (Apache-2.0, https://github.com/Megvii-BaseDetection/YOLOX)
