@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-11-26T09:05:19.243Z",
+  "started_at": "2026-12-04T15:00:24.819Z",
   "base_url": "https://wastewise-three-lilac.vercel.app",
   "email": "madhurchaudhary65+wastewise-e2e@gmail.com",
   "steps": [
@@ -14,24 +14,83 @@
         "model_name": "wastewise-classifier",
         "model_version": "1.1.0-mobilenet_v3_large",
         "supabase_configured": true,
-        "environment": "production"
+        "environment": "production",
+        "detector_loaded": true,
+        "detector_name": "owlv2-waste",
+        "detector_error": null
       },
-      "ms": 251,
+      "ms": 1669,
       "screenshot": "01-health-through-web-proxy.png"
     },
     {
       "n": 2,
       "name": "sign up through the UI",
-      "ok": false,
-      "error": "Supabase email rate limit reached (built-in mailer: 2 emails/hour). Friendly message shown correctly; configure custom SMTP or retry later.",
-      "ms": 2063,
+      "ok": true,
+      "detail": null,
+      "ms": 5930,
       "screenshot": "02-sign-up-through-the-ui.png"
+    },
+    {
+      "n": 3,
+      "name": "login blocked before email confirmation",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "email_not_confirmed"
+      },
+      "ms": 988,
+      "screenshot": "03-login-blocked-before-email-confirmation.png"
+    },
+    {
+      "n": 4,
+      "name": "receive real confirmation email link",
+      "ok": true,
+      "detail": {
+        "host": "tfcwyccbhspkxfttfefc.supabase.co",
+        "type": "signup"
+      },
+      "ms": 728427,
+      "screenshot": "04-receive-real-confirmation-email-link.png"
+    },
+    {
+      "n": 5,
+      "name": "open confirmation link -> auth callback -> dashboard",
+      "ok": false,
+      "soft": true,
+      "error": "callback did not create a session: ?notice=confirmed&reason=flow_state_expired (sb cookies before: sb-tfcwyccbhspkxfttfefc-auth-token-flow-194b67c4bca9ed9e006dc7c5796c2032-code-verifier, sb-tfcwyccbhspkxfttfefc-auth-token-flows-code-verifier, sb-tfcwyccbhspkxfttfefc-auth-token-code-verifier)",
+      "ms": 4965,
+      "screenshot": "05-open-confirmation-link-auth-callback-dashboard.png"
+    },
+    {
+      "n": 6,
+      "name": "log out and log back in with the login form",
+      "ok": true,
+      "detail": {
+        "protected_redirect": "ok"
+      },
+      "ms": 4007,
+      "screenshot": "06-log-out-and-log-back-in-with-the-login-form.png"
+    },
+    {
+      "n": 7,
+      "name": "upload photo -> real prediction saved",
+      "ok": false,
+      "error": "locator.waitFor: Error: strict mode violation: getByText('How to dispose') resolved to 4 elements:\n    1) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline\">…</button> aka getByRole('button', { name: 'How to dispose' }).first()\n    2) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline\">…</button> aka getByRole('button', { name: 'How to dispose' }).nth(1)\n    3) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-fl",
+      "ms": 28389,
+      "screenshot": "07-upload-photo-real-prediction-saved.png"
     }
   ],
-  "facts": {},
-  "error": "step failed: sign up through the UI",
-  "finished_at": "2026-11-26T09:05:23.356Z",
-  "passed": 1,
-  "total": 2,
+  "facts": {
+    "cookies_before_callback": [
+      "sb-tfcwyccbhspkxfttfefc-auth-token-flow-194b67c4bca9ed9e006dc7c5796c2032-code-verifier",
+      "sb-tfcwyccbhspkxfttfefc-auth-token-flows-code-verifier",
+      "sb-tfcwyccbhspkxfttfefc-auth-token-code-verifier"
+    ],
+    "callback_landing": "/login?notice=confirmed&reason=flow_state_expired"
+  },
+  "error": "step failed: upload photo -> real prediction saved",
+  "finished_at": "2026-12-04T15:13:22.072Z",
+  "passed": 5,
+  "total": 7,
   "ok": false
 }
