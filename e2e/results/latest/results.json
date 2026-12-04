@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-04T15:00:24.819Z",
+  "started_at": "2026-12-04T15:17:40.970Z",
   "base_url": "https://wastewise-three-lilac.vercel.app",
   "email": "madhurchaudhary65+wastewise-e2e@gmail.com",
   "steps": [
@@ -19,7 +19,7 @@
         "detector_name": "owlv2-waste",
         "detector_error": null
       },
-      "ms": 1669,
+      "ms": 297,
       "screenshot": "01-health-through-web-proxy.png"
     },
     {
@@ -27,7 +27,7 @@
       "name": "sign up through the UI",
       "ok": true,
       "detail": null,
-      "ms": 5930,
+      "ms": 6520,
       "screenshot": "02-sign-up-through-the-ui.png"
     },
     {
@@ -38,7 +38,7 @@
         "status": 400,
         "error": "email_not_confirmed"
       },
-      "ms": 988,
+      "ms": 987,
       "screenshot": "03-login-blocked-before-email-confirmation.png"
     },
     {
@@ -49,16 +49,23 @@
         "host": "tfcwyccbhspkxfttfefc.supabase.co",
         "type": "signup"
       },
-      "ms": 728427,
+      "ms": 92264,
       "screenshot": "04-receive-real-confirmation-email-link.png"
     },
     {
       "n": 5,
       "name": "open confirmation link -> auth callback -> dashboard",
-      "ok": false,
+      "ok": true,
       "soft": true,
-      "error": "callback did not create a session: ?notice=confirmed&reason=flow_state_expired (sb cookies before: sb-tfcwyccbhspkxfttfefc-auth-token-flow-194b67c4bca9ed9e006dc7c5796c2032-code-verifier, sb-tfcwyccbhspkxfttfefc-auth-token-flows-code-verifier, sb-tfcwyccbhspkxfttfefc-auth-token-code-verifier)",
-      "ms": 4965,
+      "detail": {
+        "url": "/dashboard",
+        "cookies_before_callback": [
+          "sb-tfcwyccbhspkxfttfefc-auth-token-flow-995ba7a726df6ae28d849b39d9ab0941-code-verifier",
+          "sb-tfcwyccbhspkxfttfefc-auth-token-flows-code-verifier",
+          "sb-tfcwyccbhspkxfttfefc-auth-token-code-verifier"
+        ]
+      },
+      "ms": 3540,
       "screenshot": "05-open-confirmation-link-auth-callback-dashboard.png"
     },
     {
@@ -68,29 +75,295 @@
       "detail": {
         "protected_redirect": "ok"
       },
-      "ms": 4007,
+      "ms": 3038,
       "screenshot": "06-log-out-and-log-back-in-with-the-login-form.png"
     },
     {
       "n": 7,
       "name": "upload photo -> real prediction saved",
-      "ok": false,
-      "error": "locator.waitFor: Error: strict mode violation: getByText('How to dispose') resolved to 4 elements:\n    1) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline\">…</button> aka getByRole('button', { name: 'How to dispose' }).first()\n    2) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline\">…</button> aka getByRole('button', { name: 'How to dispose' }).nth(1)\n    3) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-fl",
-      "ms": 28389,
+      "ok": true,
+      "detail": {
+        "id": "339923ff-f7fe-413b-a10d-43f35a2e4f9f",
+        "category": "plastic",
+        "confidence": 0.9954575300216675,
+        "is_confident": true,
+        "item": "plastic_bottle",
+        "item_confidence": 0.9979764819145203,
+        "model_version": "1.1.0-mobilenet_v3_large",
+        "inference_ms": 13.36,
+        "image_saved": true,
+        "has_gradcam": true,
+        "top": [
+          {
+            "category": "plastic",
+            "probability": 0.9954575300216675
+          },
+          {
+            "category": "hazardous",
+            "probability": 0.003720985958352685
+          },
+          {
+            "category": "metal",
+            "probability": 0.00035484781255945563
+          }
+        ]
+      },
+      "ms": 16553,
       "screenshot": "07-upload-photo-real-prediction-saved.png"
+    },
+    {
+      "n": 8,
+      "name": "guidance lists render whole sentences (incl. Why it matters)",
+      "ok": true,
+      "detail": {
+        "why_it_matters": [
+          "Plastic persists in the environment for a very long time, breaks into microplastics and clogs drains.",
+          "Clean segregation is what makes recycling possible."
+        ],
+        "list_lengths": {
+          "segregation": 3,
+          "disposal": 3,
+          "recycling": 3,
+          "safety": 2,
+          "common_mistakes": 3,
+          "environment": 2
+        }
+      },
+      "ms": 19,
+      "screenshot": "08-guidance-lists-render-whole-sentences-incl-why-it-matters-.png"
+    },
+    {
+      "n": 9,
+      "name": "multi-object: bottle, paper and can each detected and labelled",
+      "ok": true,
+      "detail": {
+        "categories": [
+          "metal",
+          "paper_cardboard",
+          "plastic"
+        ],
+        "cards": 3,
+        "boxes": 3,
+        "detector_ms": 10383.89,
+        "objects": [
+          "plastic 0.63 (a plastic bottle)",
+          "metal 0.95 (an aluminium soda can)",
+          "paper_cardboard 0.66 (crumpled paper)"
+        ]
+      },
+      "ms": 1872,
+      "screenshot": "09-multi-object-bottle-paper-and-can-each-detected-and-labelled.png"
+    },
+    {
+      "n": 10,
+      "name": "Grad-CAM heatmap rendered",
+      "ok": true,
+      "detail": {
+        "natural_width": 224
+      },
+      "ms": 40,
+      "screenshot": "10-grad-cam-heatmap-rendered.png"
+    },
+    {
+      "n": 11,
+      "name": "stored image reachable via signed URL",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "content_type": "image/jpeg",
+        "cache_control": "(not sent)",
+        "cdn_cache_status": "HIT",
+        "age": "1"
+      },
+      "ms": 83,
+      "screenshot": "11-stored-image-reachable-via-signed-url.png"
+    },
+    {
+      "n": 12,
+      "name": "scan appears in History (UI + API)",
+      "ok": true,
+      "detail": {
+        "total": 1,
+        "object_count": 3
+      },
+      "ms": 5825,
+      "screenshot": "12-scan-appears-in-history-ui-api-.png"
+    },
+    {
+      "n": 13,
+      "name": "Analytics reflect the scan",
+      "ok": true,
+      "detail": {
+        "total_scans": 1,
+        "most_common_category": "plastic",
+        "distribution": [
+          {
+            "category": "organic",
+            "count": 0,
+            "percentage": 0
+          },
+          {
+            "category": "paper_cardboard",
+            "count": 0,
+            "percentage": 0
+          },
+          {
+            "category": "plastic",
+            "count": 1,
+            "percentage": 100
+          },
+          {
+            "category": "metal",
+            "count": 0,
+            "percentage": 0
+          },
+          {
+            "category": "glass",
+            "count": 0,
+            "percentage": 0
+          },
+          {
+            "category": "e_waste",
+            "count": 0,
+            "percentage": 0
+          },
+          {
+            "category": "hazardous",
+            "count": 0,
+            "percentage": 0
+          }
+        ]
+      },
+      "ms": 2788,
+      "screenshot": "13-analytics-reflect-the-scan.png"
+    },
+    {
+      "n": 14,
+      "name": "switch to Hindi: nav, result and guidance in Hindi",
+      "ok": false,
+      "error": "locator.waitFor: Error: strict mode violation: getByText('कैसे निपटाएँ') resolved to 4 elements:\n    1) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline\">…</button> aka getByRole('listitem').filter({ hasText: 'प्लास्टिकप्लास्टिक की बोतल63.1' }).getByRole('button')\n    2) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline\">…</button> aka getByRole('button', { name: 'कैसे निपटाएँ' }).nth(1)\n    3) <button type=\"button\" aria-ex",
+      "ms": 1305,
+      "screenshot": "14-switch-to-hindi-nav-result-and-guidance-in-hindi.png"
     }
   ],
   "facts": {
     "cookies_before_callback": [
-      "sb-tfcwyccbhspkxfttfefc-auth-token-flow-194b67c4bca9ed9e006dc7c5796c2032-code-verifier",
+      "sb-tfcwyccbhspkxfttfefc-auth-token-flow-995ba7a726df6ae28d849b39d9ab0941-code-verifier",
       "sb-tfcwyccbhspkxfttfefc-auth-token-flows-code-verifier",
       "sb-tfcwyccbhspkxfttfefc-auth-token-code-verifier"
     ],
-    "callback_landing": "/login?notice=confirmed&reason=flow_state_expired"
+    "callback_landing": "/dashboard",
+    "prediction": {
+      "id": "339923ff-f7fe-413b-a10d-43f35a2e4f9f",
+      "category": "plastic",
+      "confidence": 0.9954575300216675,
+      "is_confident": true,
+      "item": "plastic_bottle",
+      "item_confidence": 0.9979764819145203,
+      "model_version": "1.1.0-mobilenet_v3_large",
+      "inference_ms": 13.36,
+      "image_saved": true,
+      "has_gradcam": true,
+      "top": [
+        {
+          "category": "plastic",
+          "probability": 0.9954575300216675
+        },
+        {
+          "category": "hazardous",
+          "probability": 0.003720985958352685
+        },
+        {
+          "category": "metal",
+          "probability": 0.00035484781255945563
+        }
+      ]
+    },
+    "guidance_lists": {
+      "segregation": [
+        "Rinse and dry, then put it in the blue (dry waste) bin.",
+        "Cut milk pouches fully open and rinse them.",
+        "Keep wrappers and films together so collectors can bundle them."
+      ],
+      "disposal": [
+        "Give clean bottles, containers and milk pouches to a kabadiwala or dry-waste collector.",
+        "Drop multi-layer wrappers at collection points run by your municipality or producers (EPR take-back) where available.",
+        "Never burn plastic."
+      ],
+      "recycling": [
+        "PET bottles become polyester fibre, strapping and new bottles.",
+        "HDPE and PP containers are recycled into pipes, buckets and crates.",
+        "Low-value plastics may go to co-processing in cement kilns."
+      ],
+      "safety": [
+        "Burning plastic releases toxic fumes - never burn it.",
+        "Do not reuse containers that held chemicals or pesticides for food or water."
+      ],
+      "common_mistakes": [
+        "Leaving food or liquid inside containers.",
+        "Putting plastic bags into the wet-waste bin.",
+        "Treating all plastics as equally recyclable."
+      ],
+      "environment": [
+        "Plastic persists in the environment for a very long time, breaks into microplastics and clogs drains.",
+        "Clean segregation is what makes recycling possible."
+      ]
+    },
+    "objects": [
+      {
+        "index": 1,
+        "category": "plastic",
+        "confidence": 0.631,
+        "is_confident": true,
+        "item": "plastic_bottle",
+        "matched_query": "a plastic bottle",
+        "box": [
+          0.2119,
+          0.0137,
+          0.4576,
+          0.95
+        ]
+      },
+      {
+        "index": 2,
+        "category": "metal",
+        "confidence": 0.9489,
+        "is_confident": true,
+        "item": "aluminium_can",
+        "matched_query": "an aluminium soda can",
+        "box": [
+          0.545,
+          0.2784,
+          0.8492,
+          0.9072
+        ]
+      },
+      {
+        "index": 3,
+        "category": "paper_cardboard",
+        "confidence": 0.6629,
+        "is_confident": true,
+        "item": "office_paper",
+        "matched_query": "crumpled paper",
+        "box": [
+          0.4381,
+          0.5591,
+          0.7094,
+          0.9842
+        ]
+      }
+    ],
+    "detection": {
+      "available": true,
+      "model_name": "owlv2-waste",
+      "model_version": "1.0.0",
+      "object_count": 3,
+      "inference_time_ms": 10383.89
+    }
   },
-  "error": "step failed: upload photo -> real prediction saved",
-  "finished_at": "2026-12-04T15:13:22.072Z",
-  "passed": 5,
-  "total": 7,
+  "error": "step failed: switch to Hindi: nav, result and guidance in Hindi",
+  "finished_at": "2026-12-04T15:19:57.231Z",
+  "passed": 13,
+  "total": 14,
   "ok": false
 }
