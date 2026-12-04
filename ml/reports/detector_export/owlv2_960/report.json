@@ -4,51 +4,52 @@
  "size": 960,
  "resize": "pad",
  "n_queries": 72,
- "onnx_int8_mb": 110.7,
+ "onnx_int8_mb": 102.5,
  "images": [
   {
    "image": "bottle_can_paper.jpg",
-   "ms_fp32": 3736,
-   "ms_int8": 2500,
+   "ms_fp32": 6419,
+   "ms_int8": 3983,
    "max_abs_logit_diff_fp32": 0.0017518997192382812,
-   "top10_logit_diff_int8": 16.20853042602539,
-   "top10_box_diff_int8": 0.3237037658691406,
-   "top10_same_query_int8": 8,
-   "prob_corr_int8_fp32": 0.5200718052547804,
-   "quantized_excluded_nodes": 9
+   "top10_logit_diff_int8": 13.354255676269531,
+   "top10_box_diff_int8": 0.07372802495956421,
+   "top10_same_query_int8": 9,
+   "prob_corr_int8_fp32": 0.45793236163658996,
+   "quantized_excluded_nodes": 0
   },
   {
    "image": "desk_ewaste.jpg",
-   "ms_fp32": 3552,
-   "ms_int8": 2425,
+   "ms_fp32": 6279,
+   "ms_int8": 3914,
    "max_abs_logit_diff_fp32": 0.0032858848571777344,
-   "top10_logit_diff_int8": 19.293794631958008,
-   "top10_box_diff_int8": 0.09253405779600143,
-   "top10_same_query_int8": 6,
-   "prob_corr_int8_fp32": 0.32382760527640075,
-   "quantized_excluded_nodes": 9
+   "top10_logit_diff_int8": 22.928054809570312,
+   "top10_box_diff_int8": 0.05275818705558777,
+   "top10_same_query_int8": 5,
+   "prob_corr_int8_fp32": 0.37412308633446373,
+   "quantized_excluded_nodes": 0
   },
   {
    "image": "kitchen_mixed.jpg",
-   "ms_fp32": 3569,
-   "ms_int8": 2408,
+   "ms_fp32": 6269,
+   "ms_int8": 3986,
    "max_abs_logit_diff_fp32": 0.002028942108154297,
-   "top10_logit_diff_int8": 12.440069198608398,
-   "top10_box_diff_int8": 0.10462990403175354,
-   "top10_same_query_int8": 10,
-   "prob_corr_int8_fp32": 0.7615073126760484,
-   "quantized_excluded_nodes": 9
+   "top10_logit_diff_int8": 10.431002616882324,
+   "top10_box_diff_int8": 0.0790853202342987,
+   "top10_same_query_int8": 9,
+   "prob_corr_int8_fp32": 0.6424821722292443,
+   "quantized_excluded_nodes": 0
   },
   {
    "image": "street_litter.jpg",
-   "ms_fp32": 3685,
-   "ms_int8": 2467,
+   "ms_fp32": 6260,
+   "ms_int8": 3950,
    "max_abs_logit_diff_fp32": 0.0009660720825195312,
-   "top10_logit_diff_int8": 7.432511329650879,
-   "top10_box_diff_int8": 0.06926026940345764,
-   "top10_same_query_int8": 8,
-   "prob_corr_int8_fp32": 0.5876927004666797,
-   "quantized_excluded_nodes": 9
+   "top10_logit_diff_int8": 15.789645195007324,
+   "top10_box_diff_int8": 0.051332950592041016,
+   "top10_same_query_int8": 9,
+   "prob_corr_int8_fp32": 0.5665348097112601,
+   "quantized_excluded_nodes": 0
   }
- ]
+ ],
+ "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor\navx512_vnni"
 }
