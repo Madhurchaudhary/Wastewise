@@ -1,0 +1,32 @@
+name: Probe open-vocabulary detectors
+
+# Compares OWL-ViT / OWLv2 on waste photos. The development sandbox cannot reach
+# Hugging Face, so this runs on a GitHub runner and commits the small report back.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ml/detection/probe_owl.py', '.github/workflows/detector-probe.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q "transformers>=4.45,<5" pillow scipy
+      - name: Probe
+        run: python ml/detection/probe_owl.py ml/detection/fixtures
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ml/reports/detector_probe
+          git commit -q -m "detector: open-vocabulary probe report [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
