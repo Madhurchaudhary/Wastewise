@@ -38,7 +38,8 @@ jobs:
       - name: Run production E2E
         id: run
         continue-on-error: true
-        run: node e2e/prod-e2e.mjs
+        # Start from an empty results folder so screenshots of renamed or renumbered steps don't linger.
+        run: rm -rf e2e/results/latest && node e2e/prod-e2e.mjs
       - name: Publish results to the branch
         if: always()
         run: |
