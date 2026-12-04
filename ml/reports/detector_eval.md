@@ -73,10 +73,30 @@ The result was stable for score thresholds 0.15–0.25, fusion weights 0.7–1.0
 
 Annotated outputs are in `detector_eval/*.jpg`, and the raw objects in `detector_eval/results.json`.
 
+## Production check (live Vercel deployment)
+
+The production E2E (`e2e/prod-e2e.mjs`, runs 47359787428 and 47363114456) uploads the owner's photo through the
+real UI. It then asserts three things:
+- the API returns exactly *plastic*, *metal* and *paper_cardboard*;
+- the overlay draws one box per object and there is one card per object;
+- history stores `object_count = 3`.
+
+| Object | Production result |
+|---|---|
+| PET bottle | plastic 0.63 (query "a plastic bottle") |
+| Coca-Cola can | metal 0.95 ("an aluminium soda can") |
+| Crumpled paper | paper & cardboard 0.66 ("crumpled paper") |
+
+On the Vercel Hobby function (1 vCPU), detection took **10.4–10.5 s**, and the whole upload-to-result step took about 16.5 s. This is
+about 4× the sandbox time. To avoid oversubscribing a CPU quota, the ONNX thread count now follows the container's cgroup quota
+(`app/ml/runtime.py`, override with `INFERENCE_THREADS`).
+
+![production overlay](../../e2e/results/latest/objects-overlay.png)
+
 ## Limitations
 
 - **Small objects** (an AA battery at about 1% of the frame) can be missed.
 - **Non-waste objects** of a waste-like material, such as kitchen steel containers, can be reported.
 - **Plastic vs glass bottles** is still the hardest distinction.
-- **Latency.** Detection adds about 2.5 s on 2 CPU threads. On a serverless CPU it can be more, so the frontend shows a spinner.
+- **Latency.** Detection adds about 2.5 s on 2 CPU threads and about 10 s on the Vercel Hobby function. Turn it off with `DETECTION_ENABLED=false` when speed matters more than the per-object view.
 - **Scope.** Detection only says *what* is in the photo; whether an object is actually discarded is the user's call. The UI asks users to check each item.

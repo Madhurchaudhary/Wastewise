@@ -171,7 +171,7 @@ The notebooks in `ml/notebooks/` (01 dataset exploration, 02 training, 03 evalua
   - Small items (e.g. an AA battery) can be missed.
   - Kitchen steel containers can show up as metal waste.
   - Clear plastic vs glass bottles is still the hardest case.
-  - It adds about 2.5 s of CPU time per photo.
+  - It adds about 2.5 s per photo on a 2-core machine, and about 10 s on the free Vercel tier.
 - The whole-photo label is still a single label. With several items it describes the dominant one; the per-object list covers the rest.
 - **Hazardous detection covers aerosol cans only.** The training data contains no other hazardous items, such as paint, chemicals, medicines or sharps. The Waste Guide covers these in text.
 - Clear PET bottles and crumpled paper are the hardest cases.

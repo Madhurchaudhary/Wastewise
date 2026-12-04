@@ -65,7 +65,7 @@ Create a Brevo account, verify a sender address, then under **SMTP & API → SMT
 
 ## Serverless notes (Vercel Python)
 
-* **Multi-object detector.** With the detector, the function peaks at about 1 GB of RAM: OWLv2 int8 plus the classifier, measured locally. That fits the Hobby default of 2 GB, and the 300 s default timeout leaves plenty of headroom. Detection takes about 2.5 s with 2 threads and about 5.5 s on a single vCPU. To trade the per-object view for speed, set `DETECTION_ENABLED=false` on `wastewise-api`; `/predict` then returns `objects: []`, and the UI falls back to the whole-photo result.
+* **Multi-object detector.** With the detector, the function peaks at about 1 GB of RAM: OWLv2 int8 plus the classifier, measured locally. That fits the Hobby default of 2 GB, and the 300 s default timeout leaves plenty of headroom. Detection takes about 2.5 s with 2 threads locally, but about 10.4 s on the Vercel Hobby function (measured by the production E2E). `/health` reports `inference_threads`, which follows the cgroup CPU quota; override it with `INFERENCE_THREADS`. To trade the per-object view for speed, set `DETECTION_ENABLED=false` on `wastewise-api`; `/predict` then returns `objects: []`, and the UI falls back to the whole-photo result.
 
 * The model (about 14 MB ONNX) loads lazily on the first request to each instance. Cold starts are slower, warm requests are fast.
 * Request bodies are limited to 4.5 MB by Vercel, so the API limit is 4 MB. The frontend downscales large phone photos (to 2048 px max) before upload.

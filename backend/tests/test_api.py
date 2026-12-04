@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import uuid
 
-import numpy as np
 import pytest
 from cryptography.hazmat.primitives.asymmetric import ec
 
