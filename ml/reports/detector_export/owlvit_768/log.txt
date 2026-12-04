@@ -1,0 +1,16 @@
+  if attn_weights.size() != (bsz * self.num_heads, tgt_len, src_len):
+  if attn_output.size() != (bsz * self.num_heads, tgt_len, self.head_dim):
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+{'image': 'bottle_can_paper.jpg', 'ms_fp32': 580, 'ms_int8': 242, 'max_abs_logit_diff_fp32': 0.000736236572265625, 'top10_logit_diff_int8': 3.179084300994873, 'top10_box_diff_int8': 0.01894986629486084, 'top10_same_query_int8': 10}
+{'image': 'desk_ewaste.jpg', 'ms_fp32': 575, 'ms_int8': 241, 'max_abs_logit_diff_fp32': 0.0002422332763671875, 'top10_logit_diff_int8': 1.261683464050293, 'top10_box_diff_int8': 0.010903209447860718, 'top10_same_query_int8': 7}
+{'image': 'kitchen_mixed.jpg', 'ms_fp32': 579, 'ms_int8': 236, 'max_abs_logit_diff_fp32': 0.0003643035888671875, 'top10_logit_diff_int8': 3.3421881198883057, 'top10_box_diff_int8': 0.017886817455291748, 'top10_same_query_int8': 9}
+{'image': 'street_litter.jpg', 'ms_fp32': 574, 'ms_int8': 236, 'max_abs_logit_diff_fp32': 0.0005803108215332031, 'top10_logit_diff_int8': 1.1727113723754883, 'top10_box_diff_int8': 0.015029102563858032, 'top10_same_query_int8': 8}
+{
+ "variant": "owlvit_768",
+ "model": "google/owlvit-base-patch32",
+ "size": 768,
+ "resize": "stretch",
+ "n_queries": 72,
+ "onnx_int8_mb": 99.0,
+ "images": 4
+}
