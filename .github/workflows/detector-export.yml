@@ -1,20 +1,39 @@
 name: Export waste detector
 
-# Exports OWL-ViT B/32 (vision tower + heads) to int8 ONNX and precomputes the text-query
+# Exports OWL-ViT / OWLv2 (vision tower + heads) to int8 ONNX and precomputes the text-query
 # embeddings. Runs on a GitHub runner because the development sandbox cannot reach Hugging Face;
-# the committed artifacts are served by the PyTorch-free API.
+# the shipped artifacts are served by the PyTorch-free API. Driven by ml/detection/export_config.json.
 on:
   workflow_dispatch:
   push:
-    paths: ['ml/detection/export_owlvit.py', 'ml/detection/queries.py', '.github/workflows/detector-export.yml']
+    paths: ['ml/detection/export_owlvit.py', 'ml/detection/queries.py', 'ml/detection/export_config.json',
+            '.github/workflows/detector-export.yml']
 
 permissions:
   contents: write
 
 jobs:
-  export:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    outputs:
+      compare: ${{ steps.c.outputs.compare }}
+      ship: ${{ steps.c.outputs.ship }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          echo "compare=$(jq -c '[.compare[] | {model: .[0], size: .[1]}]' ml/detection/export_config.json)" >> "$GITHUB_OUTPUT"
+          echo "ship=$(jq -c 'if .ship then {model: .ship[0], size: .ship[1]} else "" end' ml/detection/export_config.json)" >> "$GITHUB_OUTPUT"
+
+  export:
+    needs: plan
+    if: needs.plan.outputs.compare != '[]' || needs.plan.outputs.ship != '""'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ${{ fromJSON(needs.plan.outputs.ship != '""' && format('[{0}]', needs.plan.outputs.ship) || needs.plan.outputs.compare) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,19 +42,23 @@ jobs:
       - name: Install
         run: |
           pip install -q torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "transformers==4.46.3" "onnx>=1.16,<1.18" "onnxruntime==1.20.1" "numpy<2" pillow
+          pip install -q "transformers==4.46.3" "onnx>=1.16,<1.18" "onnxruntime==1.20.1" "numpy<2" pillow scipy
       - name: Export
         shell: bash
         run: |
-          mkdir -p ml/reports/detector_export
+          V="${{ matrix.v.model }}_${{ matrix.v.size }}"
+          mkdir -p "ml/reports/detector_export/$V"
+          SHIP=""; if [ '${{ needs.plan.outputs.ship }}' != '""' ]; then SHIP="--ship"; fi
           set -o pipefail
-          python ml/detection/export_owlvit.py 2>&1 | tee ml/reports/detector_export/log.txt
-      - name: Commit artifacts (and the log, also on failure)
+          python ml/detection/export_owlvit.py --model ${{ matrix.v.model }} --size ${{ matrix.v.size }} $SHIP 2>&1 \
+            | grep -v TracerWarning | tee "ml/reports/detector_export/$V/log.txt"
+      - name: Commit (reports always; artifacts only when shipping)
         if: always()
         run: |
-          ls -la backend/model_artifacts/detector || true
+          ls -la backend/model_artifacts/detector 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ml/reports/detector_export; git add backend/model_artifacts/detector || true
-          git commit -q -m "detector: export OWL-ViT B/32 int8 ONNX + query embeddings [skip ci]" || exit 0
-          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1
+          git add ml/reports/detector_export
+          if [ '${{ needs.plan.outputs.ship }}' != '""' ]; then git add -A backend/model_artifacts/detector; fi
+          git commit -q -m "detector: export ${{ matrix.v.model }} ${{ matrix.v.size }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
