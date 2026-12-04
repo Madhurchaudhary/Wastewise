@@ -104,6 +104,7 @@ try {
     const b = await r.json();
     assert(r.ok() && b.status === "ok" && b.model_loaded, `health ${r.status()} ${JSON.stringify(b)}`);
     assert(b.detector_loaded, `multi-object detector not loaded: ${JSON.stringify(b)}`);
+    assert(Number.isInteger(b.inference_threads) && b.inference_threads >= 1, `inference_threads missing (stale API?): ${JSON.stringify(b)}`);
     return b;
   });
 
@@ -268,7 +269,7 @@ try {
     await page.locator("header button", { hasText: "हिं" }).first().click();
     await page.waitForFunction(() => document.documentElement.lang === "hi");
     await page.goto(`${BASE}/result/${pred.id}`);
-    await page.getByText("कैसे निपटाएँ").waitFor({ timeout: 20_000 });
+    await page.getByRole("heading", { name: "कैसे निपटाएँ", exact: true }).first().waitFor({ timeout: 20_000 });
     await page.locator("header").getByText("इतिहास").first().waitFor();
     const heading = await page.getByRole("heading", { level: 2 }).first().innerText();
     return { html_lang: await page.evaluate(() => document.documentElement.lang), heading };
@@ -317,6 +318,21 @@ try {
 } catch (e) {
   exitCode = 1;
   results.error = String(e?.message ?? e);
+}
+// A run that stops early must not leave its account (and stored photo) behind: the next run signs up
+// with the same address. Delete it through the API (which also removes the user's Storage objects).
+if (!results.steps.some((s) => s.name === "delete the account from Settings" && s.ok)) {
+  try {
+    const g = await passwordGrant();
+    if (g.status === 200 && g.body?.access_token) {
+      const r = await context.request.delete(`${BASE}/api/v1/account`, { headers: { Authorization: `Bearer ${g.body.access_token}` } });
+      results.cleanup = { account_deleted: r.status() === 204, status: r.status() };
+    } else {
+      results.cleanup = { account_deleted: false, reason: `password grant ${g.status}` };
+    }
+  } catch (e) {
+    results.cleanup = { account_deleted: false, reason: String(e?.message ?? e) };
+  }
 }
 results.finished_at = new Date().toISOString();
 results.passed = results.steps.filter((s) => s.ok).length;
