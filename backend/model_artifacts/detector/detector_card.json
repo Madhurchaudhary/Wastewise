@@ -1,0 +1,27 @@
+{
+ "name": "owlv2-waste",
+ "source": "google/owlv2-base-patch16-ensemble",
+ "license": "Apache-2.0",
+ "version": "1.0.0",
+ "file": "detector.onnx",
+ "sha256": "d0c53ea03a034ae0cae7486274bf3b33531f3c5bad8cff83678e7a34204fa226",
+ "queries_file": "queries.npz",
+ "queries_sha256": "2273943b7b7b2ff2f4e09c19efdc33efbd375607c0f6a6bbb90c7744ca1cd21f",
+ "preprocessing": {
+  "size": 768,
+  "resize": "pad",
+  "interpolation": "bicubic",
+  "mean": [
+   0.48145466,
+   0.4578275,
+   0.40821073
+  ],
+  "std": [
+   0.26862954,
+   0.26130258,
+   0.27577711
+  ]
+ },
+ "quantization": "onnxruntime dynamic int8, per-channel reduce-range MatMul/Gemm weights; class head fp32",
+ "export_report": "ml/reports/detector_export/owlv2_768/report.json"
+}

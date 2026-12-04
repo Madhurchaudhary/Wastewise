@@ -8,8 +8,8 @@
  "images": [
   {
    "image": "bottle_can_paper.jpg",
-   "ms_fp32": 3717,
-   "ms_int8": 2747,
+   "ms_fp32": 4301,
+   "ms_int8": 3165,
    "max_abs_logit_diff_fp32": 0.0027675628662109375,
    "top10_logit_diff_int8": 13.817636489868164,
    "top10_box_diff_int8": 0.24161815643310547,
@@ -19,8 +19,8 @@
   },
   {
    "image": "desk_ewaste.jpg",
-   "ms_fp32": 3688,
-   "ms_int8": 2662,
+   "ms_fp32": 4280,
+   "ms_int8": 3137,
    "max_abs_logit_diff_fp32": 0.001010894775390625,
    "top10_logit_diff_int8": 2.252087116241455,
    "top10_box_diff_int8": 0.045330703258514404,
@@ -30,8 +30,8 @@
   },
   {
    "image": "kitchen_mixed.jpg",
-   "ms_fp32": 3681,
-   "ms_int8": 2695,
+   "ms_fp32": 4276,
+   "ms_int8": 3047,
    "max_abs_logit_diff_fp32": 0.0019526481628417969,
    "top10_logit_diff_int8": 6.712878227233887,
    "top10_box_diff_int8": 0.05426150560379028,
@@ -41,8 +41,8 @@
   },
   {
    "image": "street_litter.jpg",
-   "ms_fp32": 3669,
-   "ms_int8": 2671,
+   "ms_fp32": 4289,
+   "ms_int8": 3082,
    "max_abs_logit_diff_fp32": 0.001194000244140625,
    "top10_logit_diff_int8": 11.407088279724121,
    "top10_box_diff_int8": 0.040366172790527344,
@@ -51,5 +51,5 @@
    "quantized_excluded_nodes": 0
   }
  ],
- "cpu": "model name\t: AMD EPYC 7763 64-Core Processor\nno-vnni"
+ "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor\nno-vnni"
 }
