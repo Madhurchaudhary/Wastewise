@@ -1,5 +1,5 @@
 {
   "comment": "compare: variants exported + measured, reports only. ship: the one variant written to backend/model_artifacts/detector.",
-  "compare": [["owlvit", 768], ["owlv2", 960], ["owlv2", 768], ["owlv2", 640]],
+  "compare": [["owlvit", 768], ["owlv2", 960], ["owlv2", 768], ["owlv2", 640], ["owlv2", 512]],
   "ship": null
 }

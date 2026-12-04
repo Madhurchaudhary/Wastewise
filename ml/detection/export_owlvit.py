@@ -150,8 +150,14 @@ def main() -> None:
                       output_names=["boxes", "class_embeds", "logit_shift", "logit_scale", "objectness"],
                       opset_version=17, do_constant_folding=True)
     int8 = out / "detector.onnx"
+    # Quantise only the ViT encoder. The heads are tiny (~3M params) but very sensitive: the class
+    # embedding is L2-normalised and multiplied by a large learned logit scale, which amplifies
+    # int8 weight error (first attempt: int8-vs-fp32 probability correlation of only 0.6).
+    import onnx
+    g = onnx.load(str(fp32), load_external_data=False).graph
+    exclude = [n.name for n in g.node if n.op_type in ("MatMul", "Gemm") and "/encoder/" not in n.name]
     quantize_dynamic(str(fp32), str(int8), weight_type=QuantType.QInt8, per_channel=True,
-                     op_types_to_quantize=["MatMul", "Gemm"])
+                     op_types_to_quantize=["MatMul", "Gemm"], nodes_to_exclude=exclude)
 
     so = ort.SessionOptions()
     so.intra_op_num_threads = 2
@@ -177,17 +183,21 @@ def main() -> None:
         l32 = np_logits(o32[1], o32[2], o32[3], qemb)
         l8 = np_logits(o8[1], o8[2], o8[3], qemb)
         top = np.argsort(-ref_logits.max(1))[:10]
+        p32_all, p8_all = 1 / (1 + np.exp(-l32)), 1 / (1 + np.exp(-l8))
         report["images"].append({
             "image": path.name, "ms_fp32": round(ms32), "ms_int8": round(ms8),
             "max_abs_logit_diff_fp32": float(np.abs(l32 - ref_logits).max()),
             "top10_logit_diff_int8": float(np.abs(l8[top] - ref_logits[top]).max()),
             "top10_box_diff_int8": float(np.abs(o8[0][0][top] - ref.pred_boxes[0].numpy()[top]).max()),
             "top10_same_query_int8": int((l8[top].argmax(1) == ref_logits[top].argmax(1)).sum()),
+            "prob_corr_int8_fp32": float(np.corrcoef(p8_all.ravel(), p32_all.ravel())[0, 1]),
+            "quantized_excluded_nodes": len(exclude),
         })
         print(report["images"][-1], flush=True)
         # raw dump of the int8 outputs (top 300 patches by best query or objectness) for offline tuning
-        p8 = 1 / (1 + np.exp(-l8))
-        keep = np.unique(np.concatenate([np.argsort(-p8.max(1))[:300], np.argsort(-o8[4][0])[:100]]))
+        p8 = p8_all
+        keep = np.unique(np.concatenate([np.argsort(-p8.max(1))[:300], np.argsort(-p32_all.max(1))[:300],
+                                         np.argsort(-o8[4][0])[:100]]))
         np.savez_compressed(rep / f"raw_{path.stem}.npz", idx=keep, boxes=o8[0][0][keep].astype(np.float32),
                             probs=p8[keep].astype(np.float16), objectness=o8[4][0][keep].astype(np.float32),
                             probs_fp32=(1 / (1 + np.exp(-l32[keep]))).astype(np.float16),
@@ -198,7 +208,7 @@ def main() -> None:
         "file": int8.name, "sha256": sha256(int8), "queries_file": "queries.npz",
         "queries_sha256": sha256(out / "queries.npz"),
         "preprocessing": {"size": a.size, "resize": mode, "interpolation": "bicubic", "mean": MEAN, "std": STD},
-        "quantization": "onnxruntime dynamic int8, per-channel MatMul/Gemm weights",
+        "quantization": "onnxruntime dynamic int8, per-channel MatMul/Gemm weights of the ViT encoder; heads fp32",
         "export_report": f"ml/reports/detector_export/{variant}/report.json",
     }
     (out / "detector_card.json").write_text(json.dumps(card, indent=1))
