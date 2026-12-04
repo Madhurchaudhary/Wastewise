@@ -102,7 +102,7 @@ def main() -> None:
                       output_names=["boxes", "class_embeds", "logit_shift", "logit_scale"],
                       opset_version=17, do_constant_folding=True)
     int8 = OUT / "owlvit_b32_int8.onnx"
-    quantize_dynamic(str(fp32), str(int8), weight_type=QuantType.QInt8)
+    quantize_dynamic(str(fp32), str(int8), weight_type=QuantType.QInt8, op_types_to_quantize=["MatMul", "Gemm"])
 
     so = ort.SessionOptions()
     so.intra_op_num_threads = 2
