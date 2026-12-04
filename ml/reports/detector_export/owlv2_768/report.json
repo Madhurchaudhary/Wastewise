@@ -4,43 +4,51 @@
  "size": 768,
  "resize": "pad",
  "n_queries": 72,
- "onnx_int8_mb": 98.4,
+ "onnx_int8_mb": 106.7,
  "images": [
   {
    "image": "bottle_can_paper.jpg",
-   "ms_fp32": 4061,
-   "ms_int8": 2865,
+   "ms_fp32": 3731,
+   "ms_int8": 2828,
    "max_abs_logit_diff_fp32": 0.0027675628662109375,
-   "top10_logit_diff_int8": 10.247329711914062,
-   "top10_box_diff_int8": 0.9123711585998535,
-   "top10_same_query_int8": 0
+   "top10_logit_diff_int8": 9.87437629699707,
+   "top10_box_diff_int8": 0.9127997756004333,
+   "top10_same_query_int8": 0,
+   "prob_corr_int8_fp32": 0.03959115313749536,
+   "quantized_excluded_nodes": 9
   },
   {
    "image": "desk_ewaste.jpg",
-   "ms_fp32": 3733,
-   "ms_int8": 2701,
+   "ms_fp32": 3732,
+   "ms_int8": 2703,
    "max_abs_logit_diff_fp32": 0.001010894775390625,
-   "top10_logit_diff_int8": 12.368321418762207,
-   "top10_box_diff_int8": 0.8502157926559448,
-   "top10_same_query_int8": 0
+   "top10_logit_diff_int8": 11.920557975769043,
+   "top10_box_diff_int8": 0.8507133722305298,
+   "top10_same_query_int8": 0,
+   "prob_corr_int8_fp32": 0.03850665611247848,
+   "quantized_excluded_nodes": 9
   },
   {
    "image": "kitchen_mixed.jpg",
-   "ms_fp32": 3705,
-   "ms_int8": 2719,
+   "ms_fp32": 3966,
+   "ms_int8": 2759,
    "max_abs_logit_diff_fp32": 0.0019526481628417969,
-   "top10_logit_diff_int8": 9.252906799316406,
-   "top10_box_diff_int8": 0.275971919298172,
-   "top10_same_query_int8": 0
+   "top10_logit_diff_int8": 8.953971862792969,
+   "top10_box_diff_int8": 0.270528107881546,
+   "top10_same_query_int8": 0,
+   "prob_corr_int8_fp32": 0.08467922718068653,
+   "quantized_excluded_nodes": 9
   },
   {
    "image": "street_litter.jpg",
-   "ms_fp32": 3715,
-   "ms_int8": 2710,
+   "ms_fp32": 3719,
+   "ms_int8": 2746,
    "max_abs_logit_diff_fp32": 0.001194000244140625,
-   "top10_logit_diff_int8": 7.5535759925842285,
-   "top10_box_diff_int8": 0.9412564039230347,
-   "top10_same_query_int8": 0
+   "top10_logit_diff_int8": 7.378358840942383,
+   "top10_box_diff_int8": 0.9452809691429138,
+   "top10_same_query_int8": 1,
+   "prob_corr_int8_fp32": 0.07835057035196975,
+   "quantized_excluded_nodes": 9
   }
  ]
 }
