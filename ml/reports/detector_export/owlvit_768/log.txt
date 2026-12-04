@@ -1,16 +1,17 @@
   if attn_weights.size() != (bsz * self.num_heads, tgt_len, src_len):
   if attn_output.size() != (bsz * self.num_heads, tgt_len, self.head_dim):
 WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
-{'image': 'bottle_can_paper.jpg', 'ms_fp32': 670, 'ms_int8': 434, 'max_abs_logit_diff_fp32': 0.000812530517578125, 'top10_logit_diff_int8': 9.213868141174316, 'top10_box_diff_int8': 0.8073697090148926, 'top10_same_query_int8': 1, 'prob_corr_int8_fp32': 0.04758453250569774, 'quantized_excluded_nodes': 6}
-{'image': 'desk_ewaste.jpg', 'ms_fp32': 688, 'ms_int8': 416, 'max_abs_logit_diff_fp32': 0.0002560615539550781, 'top10_logit_diff_int8': 8.764927864074707, 'top10_box_diff_int8': 0.8892204761505127, 'top10_same_query_int8': 0, 'prob_corr_int8_fp32': 0.09260676947178899, 'quantized_excluded_nodes': 6}
-{'image': 'kitchen_mixed.jpg', 'ms_fp32': 676, 'ms_int8': 419, 'max_abs_logit_diff_fp32': 0.00029087066650390625, 'top10_logit_diff_int8': 10.182095527648926, 'top10_box_diff_int8': 0.40099745988845825, 'top10_same_query_int8': 0, 'prob_corr_int8_fp32': 0.044271785148894585, 'quantized_excluded_nodes': 6}
-{'image': 'street_litter.jpg', 'ms_fp32': 690, 'ms_int8': 420, 'max_abs_logit_diff_fp32': 0.000499725341796875, 'top10_logit_diff_int8': 7.8868303298950195, 'top10_box_diff_int8': 0.594521164894104, 'top10_same_query_int8': 0, 'prob_corr_int8_fp32': 0.12039053733922697, 'quantized_excluded_nodes': 6}
+{'image': 'bottle_can_paper.jpg', 'ms_fp32': 572, 'ms_int8': 246, 'max_abs_logit_diff_fp32': 0.000736236572265625, 'top10_logit_diff_int8': 4.344797611236572, 'top10_box_diff_int8': 0.017657220363616943, 'top10_same_query_int8': 8, 'prob_corr_int8_fp32': 0.5745756578066272, 'quantized_excluded_nodes': 0}
+{'image': 'desk_ewaste.jpg', 'ms_fp32': 577, 'ms_int8': 234, 'max_abs_logit_diff_fp32': 0.0002422332763671875, 'top10_logit_diff_int8': 1.5553557872772217, 'top10_box_diff_int8': 0.021374642848968506, 'top10_same_query_int8': 7, 'prob_corr_int8_fp32': 0.9405016091204259, 'quantized_excluded_nodes': 0}
+{'image': 'kitchen_mixed.jpg', 'ms_fp32': 572, 'ms_int8': 237, 'max_abs_logit_diff_fp32': 0.0003643035888671875, 'top10_logit_diff_int8': 5.213449001312256, 'top10_box_diff_int8': 0.02133798599243164, 'top10_same_query_int8': 8, 'prob_corr_int8_fp32': 0.888293556385985, 'quantized_excluded_nodes': 0}
+{'image': 'street_litter.jpg', 'ms_fp32': 575, 'ms_int8': 233, 'max_abs_logit_diff_fp32': 0.0005803108215332031, 'top10_logit_diff_int8': 3.307537078857422, 'top10_box_diff_int8': 0.03136327862739563, 'top10_same_query_int8': 8, 'prob_corr_int8_fp32': 0.9409479656030904, 'quantized_excluded_nodes': 0}
 {
  "variant": "owlvit_768",
  "model": "google/owlvit-base-patch32",
  "size": 768,
  "resize": "stretch",
  "n_queries": 72,
- "onnx_int8_mb": 103.7,
- "images": 4
+ "onnx_int8_mb": 99.0,
+ "images": 4,
+ "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor\navx512_vnni"
 }
