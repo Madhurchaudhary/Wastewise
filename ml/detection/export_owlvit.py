@@ -97,7 +97,7 @@ def main() -> None:
 
     wrapper = VisionHeads(model).eval()
     dummy = torch.zeros(1, 3, SIZE, SIZE)
-    fp32 = REP / "owlvit_b32_fp32.onnx"          # not committed (≈350 MB)
+    fp32 = Path("/tmp/owlvit_b32_fp32.onnx")      # not committed (≈350 MB)
     torch.onnx.export(wrapper, (dummy,), str(fp32), input_names=["pixel_values"],
                       output_names=["boxes", "class_embeds", "logit_shift", "logit_scale"],
                       opset_version=17, do_constant_folding=True)
