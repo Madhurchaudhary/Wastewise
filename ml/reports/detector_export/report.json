@@ -1,0 +1,48 @@
+{
+ "model": "google/owlvit-base-patch32",
+ "size": 768,
+ "n_queries": 72,
+ "images": [
+  {
+   "image": "bottle_can_paper.jpg",
+   "ms_fp32": 511,
+   "ms_int8": 260,
+   "max_abs_logit_diff_fp32": 0.0008487701416015625,
+   "max_abs_box_diff_fp32": 6.395578384399414e-05,
+   "top10_logit_diff_int8": 2.477846145629883,
+   "top10_box_diff_int8": 0.02990269660949707,
+   "top10_same_query_int8": 10
+  },
+  {
+   "image": "desk_ewaste.jpg",
+   "ms_fp32": 519,
+   "ms_int8": 260,
+   "max_abs_logit_diff_fp32": 0.0002841949462890625,
+   "max_abs_box_diff_fp32": 7.444620132446289e-05,
+   "top10_logit_diff_int8": 2.8201141357421875,
+   "top10_box_diff_int8": 0.017637908458709717,
+   "top10_same_query_int8": 6
+  },
+  {
+   "image": "kitchen_mixed.jpg",
+   "ms_fp32": 515,
+   "ms_int8": 266,
+   "max_abs_logit_diff_fp32": 0.0002956390380859375,
+   "max_abs_box_diff_fp32": 5.46574592590332e-05,
+   "top10_logit_diff_int8": 2.063988447189331,
+   "top10_box_diff_int8": 0.04049411416053772,
+   "top10_same_query_int8": 9
+  },
+  {
+   "image": "street_litter.jpg",
+   "ms_fp32": 510,
+   "ms_int8": 259,
+   "max_abs_logit_diff_fp32": 0.0007338523864746094,
+   "max_abs_box_diff_fp32": 2.1517276763916016e-05,
+   "top10_logit_diff_int8": 1.3783388137817383,
+   "top10_box_diff_int8": 0.019461393356323242,
+   "top10_same_query_int8": 9
+  }
+ ],
+ "onnx_int8_mb": 98.5
+}
