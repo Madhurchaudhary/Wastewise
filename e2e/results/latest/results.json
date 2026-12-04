@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-04T15:17:40.970Z",
+  "started_at": "2026-12-04T16:19:47.107Z",
   "base_url": "https://wastewise-three-lilac.vercel.app",
   "email": "madhurchaudhary65+wastewise-e2e@gmail.com",
   "steps": [
@@ -17,9 +17,10 @@
         "environment": "production",
         "detector_loaded": true,
         "detector_name": "owlv2-waste",
-        "detector_error": null
+        "detector_error": null,
+        "inference_threads": 2
       },
-      "ms": 297,
+      "ms": 12631,
       "screenshot": "01-health-through-web-proxy.png"
     },
     {
@@ -27,7 +28,7 @@
       "name": "sign up through the UI",
       "ok": true,
       "detail": null,
-      "ms": 6520,
+      "ms": 6817,
       "screenshot": "02-sign-up-through-the-ui.png"
     },
     {
@@ -38,7 +39,7 @@
         "status": 400,
         "error": "email_not_confirmed"
       },
-      "ms": 987,
+      "ms": 770,
       "screenshot": "03-login-blocked-before-email-confirmation.png"
     },
     {
@@ -49,7 +50,7 @@
         "host": "tfcwyccbhspkxfttfefc.supabase.co",
         "type": "signup"
       },
-      "ms": 92264,
+      "ms": 61662,
       "screenshot": "04-receive-real-confirmation-email-link.png"
     },
     {
@@ -60,12 +61,12 @@
       "detail": {
         "url": "/dashboard",
         "cookies_before_callback": [
-          "sb-tfcwyccbhspkxfttfefc-auth-token-flow-995ba7a726df6ae28d849b39d9ab0941-code-verifier",
+          "sb-tfcwyccbhspkxfttfefc-auth-token-flow-1e87d444a916deb1ef7d84785abb76f1-code-verifier",
           "sb-tfcwyccbhspkxfttfefc-auth-token-flows-code-verifier",
           "sb-tfcwyccbhspkxfttfefc-auth-token-code-verifier"
         ]
       },
-      "ms": 3540,
+      "ms": 3442,
       "screenshot": "05-open-confirmation-link-auth-callback-dashboard.png"
     },
     {
@@ -75,7 +76,7 @@
       "detail": {
         "protected_redirect": "ok"
       },
-      "ms": 3038,
+      "ms": 2815,
       "screenshot": "06-log-out-and-log-back-in-with-the-login-form.png"
     },
     {
@@ -83,14 +84,14 @@
       "name": "upload photo -> real prediction saved",
       "ok": true,
       "detail": {
-        "id": "339923ff-f7fe-413b-a10d-43f35a2e4f9f",
+        "id": "a04c0fed-d597-43a3-8c25-3bc3a2665ecd",
         "category": "plastic",
         "confidence": 0.9954575300216675,
         "is_confident": true,
         "item": "plastic_bottle",
         "item_confidence": 0.9979764819145203,
         "model_version": "1.1.0-mobilenet_v3_large",
-        "inference_ms": 13.36,
+        "inference_ms": 14.97,
         "image_saved": true,
         "has_gradcam": true,
         "top": [
@@ -108,7 +109,7 @@
           }
         ]
       },
-      "ms": 16553,
+      "ms": 23084,
       "screenshot": "07-upload-photo-real-prediction-saved.png"
     },
     {
@@ -129,7 +130,7 @@
           "environment": 2
         }
       },
-      "ms": 19,
+      "ms": 28,
       "screenshot": "08-guidance-lists-render-whole-sentences-incl-why-it-matters-.png"
     },
     {
@@ -144,14 +145,14 @@
         ],
         "cards": 3,
         "boxes": 3,
-        "detector_ms": 10383.89,
+        "detector_ms": 8681.42,
         "objects": [
           "plastic 0.63 (a plastic bottle)",
           "metal 0.95 (an aluminium soda can)",
           "paper_cardboard 0.66 (crumpled paper)"
         ]
       },
-      "ms": 1872,
+      "ms": 1378,
       "screenshot": "09-multi-object-bottle-paper-and-can-each-detected-and-labelled.png"
     },
     {
@@ -161,7 +162,7 @@
       "detail": {
         "natural_width": 224
       },
-      "ms": 40,
+      "ms": 31,
       "screenshot": "10-grad-cam-heatmap-rendered.png"
     },
     {
@@ -173,9 +174,9 @@
         "content_type": "image/jpeg",
         "cache_control": "(not sent)",
         "cdn_cache_status": "HIT",
-        "age": "1"
+        "age": "0"
       },
-      "ms": 83,
+      "ms": 70,
       "screenshot": "11-stored-image-reachable-via-signed-url.png"
     },
     {
@@ -186,7 +187,7 @@
         "total": 1,
         "object_count": 3
       },
-      "ms": 5825,
+      "ms": 5258,
       "screenshot": "12-scan-appears-in-history-ui-api-.png"
     },
     {
@@ -234,34 +235,75 @@
           }
         ]
       },
-      "ms": 2788,
+      "ms": 2425,
       "screenshot": "13-analytics-reflect-the-scan.png"
     },
     {
       "n": 14,
       "name": "switch to Hindi: nav, result and guidance in Hindi",
-      "ok": false,
-      "error": "locator.waitFor: Error: strict mode violation: getByText('कैसे निपटाएँ') resolved to 4 elements:\n    1) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline\">…</button> aka getByRole('listitem').filter({ hasText: 'प्लास्टिकप्लास्टिक की बोतल63.1' }).getByRole('button')\n    2) <button type=\"button\" aria-expanded=\"false\" class=\"mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline\">…</button> aka getByRole('button', { name: 'कैसे निपटाएँ' }).nth(1)\n    3) <button type=\"button\" aria-ex",
-      "ms": 1305,
+      "ok": true,
+      "detail": {
+        "html_lang": "hi",
+        "heading": "प्लास्टिक"
+      },
+      "ms": 978,
       "screenshot": "14-switch-to-hindi-nav-result-and-guidance-in-hindi.png"
+    },
+    {
+      "n": 15,
+      "name": "delete the scan (in Hindi) -> row and image removed",
+      "ok": true,
+      "detail": {
+        "history_detail_status": 404,
+        "signed_url_status_after_delete": 400,
+        "seconds_until_revoked": 46
+      },
+      "ms": 49098,
+      "screenshot": "15-delete-the-scan-in-hindi-row-and-image-removed.png"
+    },
+    {
+      "n": 16,
+      "name": "switch back to English",
+      "ok": true,
+      "detail": null,
+      "ms": 59,
+      "screenshot": "16-switch-back-to-english.png"
+    },
+    {
+      "n": 17,
+      "name": "delete the account from Settings",
+      "ok": true,
+      "detail": null,
+      "ms": 3601,
+      "screenshot": "17-delete-the-account-from-settings.png"
+    },
+    {
+      "n": 18,
+      "name": "deleted account can no longer log in",
+      "ok": true,
+      "detail": {
+        "status": 400
+      },
+      "ms": 671,
+      "screenshot": "18-deleted-account-can-no-longer-log-in.png"
     }
   ],
   "facts": {
     "cookies_before_callback": [
-      "sb-tfcwyccbhspkxfttfefc-auth-token-flow-995ba7a726df6ae28d849b39d9ab0941-code-verifier",
+      "sb-tfcwyccbhspkxfttfefc-auth-token-flow-1e87d444a916deb1ef7d84785abb76f1-code-verifier",
       "sb-tfcwyccbhspkxfttfefc-auth-token-flows-code-verifier",
       "sb-tfcwyccbhspkxfttfefc-auth-token-code-verifier"
     ],
     "callback_landing": "/dashboard",
     "prediction": {
-      "id": "339923ff-f7fe-413b-a10d-43f35a2e4f9f",
+      "id": "a04c0fed-d597-43a3-8c25-3bc3a2665ecd",
       "category": "plastic",
       "confidence": 0.9954575300216675,
       "is_confident": true,
       "item": "plastic_bottle",
       "item_confidence": 0.9979764819145203,
       "model_version": "1.1.0-mobilenet_v3_large",
-      "inference_ms": 13.36,
+      "inference_ms": 14.97,
       "image_saved": true,
       "has_gradcam": true,
       "top": [
@@ -358,12 +400,11 @@
       "model_name": "owlv2-waste",
       "model_version": "1.0.0",
       "object_count": 3,
-      "inference_time_ms": 10383.89
+      "inference_time_ms": 8681.42
     }
   },
-  "error": "step failed: switch to Hindi: nav, result and guidance in Hindi",
-  "finished_at": "2026-12-04T15:19:57.231Z",
-  "passed": 13,
-  "total": 14,
-  "ok": false
+  "finished_at": "2026-12-04T16:22:44.719Z",
+  "passed": 18,
+  "total": 18,
+  "ok": true
 }
