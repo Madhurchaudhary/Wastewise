@@ -25,12 +25,17 @@ jobs:
           pip install -q torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q "transformers==4.46.3" "onnx>=1.16,<1.18" "onnxruntime==1.20.1" "numpy<2" pillow
       - name: Export
-        run: python ml/detection/export_owlvit.py
-      - name: Commit artifacts
+        shell: bash
         run: |
-          ls -la backend/model_artifacts/detector
+          mkdir -p ml/reports/detector_export
+          set -o pipefail
+          python ml/detection/export_owlvit.py 2>&1 | tee ml/reports/detector_export/log.txt
+      - name: Commit artifacts (and the log, also on failure)
+        if: always()
+        run: |
+          ls -la backend/model_artifacts/detector || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backend/model_artifacts/detector ml/reports/detector_export
+          git add ml/reports/detector_export; git add backend/model_artifacts/detector || true
           git commit -q -m "detector: export OWL-ViT B/32 int8 ONNX + query embeddings [skip ci]" || exit 0
           for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
