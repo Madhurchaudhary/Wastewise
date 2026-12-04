@@ -4,51 +4,52 @@
  "size": 768,
  "resize": "pad",
  "n_queries": 72,
- "onnx_int8_mb": 106.7,
+ "onnx_int8_mb": 98.4,
  "images": [
   {
    "image": "bottle_can_paper.jpg",
-   "ms_fp32": 3731,
-   "ms_int8": 2828,
+   "ms_fp32": 3717,
+   "ms_int8": 2747,
    "max_abs_logit_diff_fp32": 0.0027675628662109375,
-   "top10_logit_diff_int8": 9.87437629699707,
-   "top10_box_diff_int8": 0.9127997756004333,
-   "top10_same_query_int8": 0,
-   "prob_corr_int8_fp32": 0.03959115313749536,
-   "quantized_excluded_nodes": 9
+   "top10_logit_diff_int8": 13.817636489868164,
+   "top10_box_diff_int8": 0.24161815643310547,
+   "top10_same_query_int8": 8,
+   "prob_corr_int8_fp32": 0.5504336623056915,
+   "quantized_excluded_nodes": 0
   },
   {
    "image": "desk_ewaste.jpg",
-   "ms_fp32": 3732,
-   "ms_int8": 2703,
+   "ms_fp32": 3688,
+   "ms_int8": 2662,
    "max_abs_logit_diff_fp32": 0.001010894775390625,
-   "top10_logit_diff_int8": 11.920557975769043,
-   "top10_box_diff_int8": 0.8507133722305298,
-   "top10_same_query_int8": 0,
-   "prob_corr_int8_fp32": 0.03850665611247848,
-   "quantized_excluded_nodes": 9
+   "top10_logit_diff_int8": 2.252087116241455,
+   "top10_box_diff_int8": 0.045330703258514404,
+   "top10_same_query_int8": 10,
+   "prob_corr_int8_fp32": 0.9095477348217653,
+   "quantized_excluded_nodes": 0
   },
   {
    "image": "kitchen_mixed.jpg",
-   "ms_fp32": 3966,
-   "ms_int8": 2759,
+   "ms_fp32": 3681,
+   "ms_int8": 2695,
    "max_abs_logit_diff_fp32": 0.0019526481628417969,
-   "top10_logit_diff_int8": 8.953971862792969,
-   "top10_box_diff_int8": 0.270528107881546,
-   "top10_same_query_int8": 0,
-   "prob_corr_int8_fp32": 0.08467922718068653,
-   "quantized_excluded_nodes": 9
+   "top10_logit_diff_int8": 6.712878227233887,
+   "top10_box_diff_int8": 0.05426150560379028,
+   "top10_same_query_int8": 9,
+   "prob_corr_int8_fp32": 0.6949253835769831,
+   "quantized_excluded_nodes": 0
   },
   {
    "image": "street_litter.jpg",
-   "ms_fp32": 3719,
-   "ms_int8": 2746,
+   "ms_fp32": 3669,
+   "ms_int8": 2671,
    "max_abs_logit_diff_fp32": 0.001194000244140625,
-   "top10_logit_diff_int8": 7.378358840942383,
-   "top10_box_diff_int8": 0.9452809691429138,
-   "top10_same_query_int8": 1,
-   "prob_corr_int8_fp32": 0.07835057035196975,
-   "quantized_excluded_nodes": 9
+   "top10_logit_diff_int8": 11.407088279724121,
+   "top10_box_diff_int8": 0.040366172790527344,
+   "top10_same_query_int8": 7,
+   "prob_corr_int8_fp32": 0.4795495262193218,
+   "quantized_excluded_nodes": 0
   }
- ]
+ ],
+ "cpu": "model name\t: AMD EPYC 7763 64-Core Processor\nno-vnni"
 }
