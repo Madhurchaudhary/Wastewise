@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ChevronDown, ImageOff, Layers } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +16,11 @@ export function ObjectsOverlay({ imageUrl, objects, active, onSelect }: {
   imageUrl: string | null; objects: DetectedObject[]; active: number | null; onSelect: (i: number | null) => void;
 }) {
   const { t } = useI18n();
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {   // a cached image can finish loading before React attaches onLoad
+    setLoaded(Boolean(imgRef.current?.complete && imgRef.current.naturalWidth > 0));
+  }, [imageUrl]);
   if (!imageUrl) {
     return (
       <div className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-lg border bg-muted p-6 text-center text-sm text-muted-foreground">
@@ -25,9 +30,11 @@ export function ObjectsOverlay({ imageUrl, objects, active, onSelect }: {
   }
   return (
     <figure>
-      <div className="relative w-full overflow-hidden rounded-lg border bg-muted" data-testid="objects-overlay">
-        <img src={imageUrl} alt={t.objects.overlayAlt} className="block h-auto w-full" />
-        {objects.map((o) => {
+      <div className={cn("relative w-full overflow-hidden rounded-lg border bg-muted", !loaded && "aspect-[4/3] animate-pulse")}
+           data-testid="objects-overlay" data-loaded={loaded}>
+        <img ref={imgRef} src={imageUrl} alt={t.objects.overlayAlt} onLoad={() => setLoaded(true)}
+             className={cn("block h-auto w-full", !loaded && "absolute inset-0 opacity-0")} />
+        {loaded && objects.map((o) => {
           const [x0, y0, x1, y1] = o.box;
           const color = o.is_confident ? categoryColor(o.category) : "var(--warning)";
           const dim = active !== null && active !== o.index;
