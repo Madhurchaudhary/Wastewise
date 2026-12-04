@@ -173,7 +173,7 @@ try {
     assert(resp.status() === 201, `predict status ${resp.status()} ${JSON.stringify(body).slice(0, 300)}`);
     await page.waitForURL(/\/result\//, { timeout: 30_000 });
     await page.getByRole("heading", { level: 2 }).first().waitFor();
-    await page.getByText("How to dispose").waitFor();
+    await page.getByRole("heading", { name: "How to dispose", exact: true }).first().waitFor();
     const facts = {
       id: body.id, category: body.predicted_category, confidence: body.confidence, is_confident: body.is_confident,
       item: body.predicted_item, item_confidence: body.item_confidence, model_version: body.model_version,
@@ -208,10 +208,13 @@ try {
     const cats = objs.map((o) => o.category).sort();
     assert(results.facts.detection?.available, `detection unavailable: ${JSON.stringify(results.facts.detection)}`);
     assert(JSON.stringify(cats) === JSON.stringify(["metal", "paper_cardboard", "plastic"]), `object categories ${JSON.stringify(cats)}`);
-    await page.getByTestId("objects-overlay").waitFor({ timeout: 20_000 });
+    await page.locator('[data-testid="objects-overlay"][data-loaded="true"]').waitFor({ timeout: 30_000 });
+    const boxes = await page.getByTestId("objects-overlay").locator("button").count();
+    assert(boxes === objs.length, `overlay boxes ${boxes} != ${objs.length}`);
+    await page.getByTestId("objects-overlay").screenshot({ path: path.join(OUT, "objects-overlay.png") });
     const cards = await page.getByTestId("object-card").count();
     assert(cards === objs.length, `object cards ${cards} != ${objs.length}`);
-    return { categories: cats, cards, detector_ms: results.facts.detection.inference_time_ms,
+    return { categories: cats, cards, boxes, detector_ms: results.facts.detection.inference_time_ms,
              objects: objs.map((o) => `${o.category} ${o.confidence.toFixed(2)} (${o.matched_query})`) };
   });
 
