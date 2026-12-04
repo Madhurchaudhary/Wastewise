@@ -1,0 +1,2299 @@
+{
+ "threads": 2,
+ "queries": [
+  "a plastic bottle",
+  "a plastic bag",
+  "a plastic container",
+  "a food wrapper",
+  "an aluminium can",
+  "a metal tin can",
+  "crumpled paper",
+  "a sheet of paper",
+  "a newspaper",
+  "a cardboard box",
+  "a paper cup",
+  "a glass bottle",
+  "a glass jar",
+  "food waste",
+  "a fruit peel",
+  "vegetable scraps",
+  "a battery",
+  "a mobile phone",
+  "an electronic device",
+  "a light bulb",
+  "a spray can",
+  "a potted plant",
+  "a table",
+  "a wall"
+ ],
+ "results": [
+  {
+   "model": "google/owlvit-base-patch32",
+   "params_m": 153.2,
+   "image": "bottle_can_paper.jpg",
+   "image_size": [
+    1280,
+    853
+   ],
+   "cpu_ms": 1103,
+   "detections": [
+    {
+     "label": "a plastic bottle",
+     "score": 0.775,
+     "box": [
+      304,
+      37,
+      575,
+      763
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.556,
+     "box": [
+      749,
+      265,
+      1069,
+      722
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.484,
+     "box": [
+      564,
+      512,
+      888,
+      801
+     ]
+    },
+    {
+     "label": "a potted plant",
+     "score": 0.262,
+     "box": [
+      7,
+      -1,
+      428,
+      472
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.23,
+     "box": [
+      -10,
+      404,
+      1265,
+      853
+     ]
+    },
+    {
+     "label": "a potted plant",
+     "score": 0.153,
+     "box": [
+      -7,
+      4,
+      393,
+      289
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.08,
+     "box": [
+      316,
+      332,
+      574,
+      769
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.07,
+     "box": [
+      311,
+      47,
+      565,
+      410
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.067,
+     "box": [
+      309,
+      44,
+      580,
+      775
+     ]
+    },
+    {
+     "label": "food waste",
+     "score": 0.062,
+     "box": [
+      731,
+      266,
+      1054,
+      726
+     ]
+    },
+    {
+     "label": "food waste",
+     "score": 0.061,
+     "box": [
+      27,
+      208,
+      292,
+      458
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.058,
+     "box": [
+      22,
+      210,
+      294,
+      460
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.053,
+     "box": [
+      554,
+      517,
+      879,
+      804
+     ]
+    }
+   ],
+   "objectness_top": null
+  },
+  {
+   "model": "google/owlvit-base-patch32",
+   "params_m": 153.2,
+   "image": "desk_ewaste.jpg",
+   "image_size": [
+    1280,
+    853
+   ],
+   "cpu_ms": 1027,
+   "detections": [
+    {
+     "label": "a mobile phone",
+     "score": 0.658,
+     "box": [
+      135,
+      149,
+      373,
+      482
+     ]
+    },
+    {
+     "label": "a newspaper",
+     "score": 0.207,
+     "box": [
+      139,
+      446,
+      743,
+      809
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.199,
+     "box": [
+      801,
+      458,
+      1214,
+      778
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.125,
+     "box": [
+      8,
+      7,
+      1284,
+      855
+     ]
+    },
+    {
+     "label": "a spray can",
+     "score": 0.102,
+     "box": [
+      884,
+      149,
+      1073,
+      407
+     ]
+    },
+    {
+     "label": "a light bulb",
+     "score": 0.081,
+     "box": [
+      955,
+      149,
+      1069,
+      269
+     ]
+    },
+    {
+     "label": "an electronic device",
+     "score": 0.059,
+     "box": [
+      461,
+      266,
+      595,
+      362
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.05,
+     "box": [
+      804,
+      445,
+      1220,
+      779
+     ]
+    }
+   ],
+   "objectness_top": null
+  },
+  {
+   "model": "google/owlvit-base-patch32",
+   "params_m": 153.2,
+   "image": "kitchen_mixed.jpg",
+   "image_size": [
+    960,
+    1280
+   ],
+   "cpu_ms": 1073,
+   "detections": [
+    {
+     "label": "a metal tin can",
+     "score": 0.569,
+     "box": [
+      323,
+      377,
+      510,
+      711
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.337,
+     "box": [
+      198,
+      197,
+      395,
+      512
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.298,
+     "box": [
+      7,
+      659,
+      363,
+      944
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.281,
+     "box": [
+      10,
+      682,
+      154,
+      954
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.266,
+     "box": [
+      525,
+      397,
+      964,
+      803
+     ]
+    },
+    {
+     "label": "a cardboard box",
+     "score": 0.265,
+     "box": [
+      251,
+      769,
+      825,
+      1206
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.211,
+     "box": [
+      20,
+      721,
+      137,
+      957
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.187,
+     "box": [
+      628,
+      576,
+      706,
+      640
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.18,
+     "box": [
+      832,
+      548,
+      884,
+      600
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.179,
+     "box": [
+      464,
+      193,
+      611,
+      379
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.172,
+     "box": [
+      1,
+      329,
+      956,
+      1276
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.17,
+     "box": [
+      346,
+      623,
+      466,
+      698
+     ]
+    },
+    {
+     "label": "food waste",
+     "score": 0.167,
+     "box": [
+      606,
+      215,
+      704,
+      359
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.167,
+     "box": [
+      117,
+      700,
+      382,
+      781
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.164,
+     "box": [
+      659,
+      449,
+      730,
+      495
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.163,
+     "box": [
+      591,
+      524,
+      650,
+      577
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.153,
+     "box": [
+      781,
+      515,
+      834,
+      577
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.137,
+     "box": [
+      688,
+      6,
+      827,
+      145
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.137,
+     "box": [
+      718,
+      661,
+      790,
+      716
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.133,
+     "box": [
+      517,
+      394,
+      776,
+      617
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.128,
+     "box": [
+      139,
+      758,
+      212,
+      912
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.127,
+     "box": [
+      30,
+      675,
+      197,
+      745
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.122,
+     "box": [
+      717,
+      663,
+      795,
+      733
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.116,
+     "box": [
+      281,
+      12,
+      598,
+      402
+     ]
+    },
+    {
+     "label": "food waste",
+     "score": 0.116,
+     "box": [
+      681,
+      169,
+      770,
+      290
+     ]
+    }
+   ],
+   "objectness_top": null
+  },
+  {
+   "model": "google/owlvit-base-patch32",
+   "params_m": 153.2,
+   "image": "street_litter.jpg",
+   "image_size": [
+    1280,
+    960
+   ],
+   "cpu_ms": 1041,
+   "detections": [
+    {
+     "label": "a plastic bottle",
+     "score": 0.422,
+     "box": [
+      824,
+      702,
+      1112,
+      792
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.303,
+     "box": [
+      197,
+      180,
+      531,
+      357
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.243,
+     "box": [
+      242,
+      497,
+      359,
+      591
+     ]
+    },
+    {
+     "label": "a cardboard box",
+     "score": 0.124,
+     "box": [
+      629,
+      374,
+      754,
+      453
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.062,
+     "box": [
+      230,
+      495,
+      359,
+      593
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.051,
+     "box": [
+      1015,
+      738,
+      1105,
+      789
+     ]
+    }
+   ],
+   "objectness_top": null
+  },
+  {
+   "model": "google/owlvit-base-patch16",
+   "params_m": 152.8,
+   "image": "bottle_can_paper.jpg",
+   "image_size": [
+    1280,
+    853
+   ],
+   "cpu_ms": 7009,
+   "detections": [
+    {
+     "label": "a plastic bottle",
+     "score": 0.855,
+     "box": [
+      311,
+      42,
+      574,
+      771
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.604,
+     "box": [
+      742,
+      265,
+      1057,
+      728
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.37,
+     "box": [
+      562,
+      516,
+      878,
+      801
+     ]
+    },
+    {
+     "label": "a potted plant",
+     "score": 0.302,
+     "box": [
+      -2,
+      5,
+      385,
+      460
+     ]
+    },
+    {
+     "label": "a potted plant",
+     "score": 0.227,
+     "box": [
+      -9,
+      -2,
+      408,
+      280
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.152,
+     "box": [
+      5,
+      379,
+      1274,
+      853
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.058,
+     "box": [
+      566,
+      516,
+      876,
+      797
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.051,
+     "box": [
+      320,
+      477,
+      571,
+      773
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.05,
+     "box": [
+      565,
+      520,
+      878,
+      803
+     ]
+    }
+   ],
+   "objectness_top": null
+  },
+  {
+   "model": "google/owlvit-base-patch16",
+   "params_m": 152.8,
+   "image": "desk_ewaste.jpg",
+   "image_size": [
+    1280,
+    853
+   ],
+   "cpu_ms": 6708,
+   "detections": [
+    {
+     "label": "a mobile phone",
+     "score": 0.632,
+     "box": [
+      141,
+      155,
+      371,
+      481
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.285,
+     "box": [
+      788,
+      433,
+      1213,
+      770
+     ]
+    },
+    {
+     "label": "a light bulb",
+     "score": 0.162,
+     "box": [
+      891,
+      143,
+      1073,
+      398
+     ]
+    },
+    {
+     "label": "a light bulb",
+     "score": 0.095,
+     "box": [
+      937,
+      148,
+      1067,
+      304
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.076,
+     "box": [
+      1,
+      4,
+      1274,
+      850
+     ]
+    },
+    {
+     "label": "an electronic device",
+     "score": 0.063,
+     "box": [
+      137,
+      156,
+      370,
+      478
+     ]
+    },
+    {
+     "label": "a light bulb",
+     "score": 0.062,
+     "box": [
+      954,
+      149,
+      1065,
+      263
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.057,
+     "box": [
+      804,
+      438,
+      1220,
+      772
+     ]
+    },
+    {
+     "label": "a light bulb",
+     "score": 0.053,
+     "box": [
+      445,
+      259,
+      589,
+      360
+     ]
+    }
+   ],
+   "objectness_top": null
+  },
+  {
+   "model": "google/owlvit-base-patch16",
+   "params_m": 152.8,
+   "image": "kitchen_mixed.jpg",
+   "image_size": [
+    960,
+    1280
+   ],
+   "cpu_ms": 6746,
+   "detections": [
+    {
+     "label": "a metal tin can",
+     "score": 0.308,
+     "box": [
+      325,
+      381,
+      512,
+      709
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.278,
+     "box": [
+      9,
+      658,
+      376,
+      961
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.208,
+     "box": [
+      511,
+      398,
+      962,
+      800
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.175,
+     "box": [
+      465,
+      195,
+      618,
+      390
+     ]
+    },
+    {
+     "label": "a cardboard box",
+     "score": 0.169,
+     "box": [
+      250,
+      800,
+      812,
+      1219
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.139,
+     "box": [
+      202,
+      203,
+      398,
+      515
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.138,
+     "box": [
+      713,
+      659,
+      806,
+      723
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.135,
+     "box": [
+      602,
+      207,
+      701,
+      362
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.127,
+     "box": [
+      699,
+      7,
+      821,
+      133
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.125,
+     "box": [
+      264,
+      0,
+      870,
+      472
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.115,
+     "box": [
+      665,
+      449,
+      731,
+      496
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.114,
+     "box": [
+      688,
+      166,
+      767,
+      300
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.113,
+     "box": [
+      20,
+      706,
+      133,
+      965
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.102,
+     "box": [
+      511,
+      769,
+      622,
+      814
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.086,
+     "box": [
+      561,
+      -3,
+      699,
+      160
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.086,
+     "box": [
+      344,
+      608,
+      498,
+      702
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.085,
+     "box": [
+      396,
+      257,
+      469,
+      380
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.084,
+     "box": [
+      849,
+      224,
+      960,
+      418
+     ]
+    },
+    {
+     "label": "a cardboard box",
+     "score": 0.081,
+     "box": [
+      694,
+      897,
+      841,
+      1174
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.073,
+     "box": [
+      628,
+      575,
+      708,
+      637
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.069,
+     "box": [
+      373,
+      5,
+      531,
+      202
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.06,
+     "box": [
+      293,
+      -1,
+      491,
+      185
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.058,
+     "box": [
+      584,
+      538,
+      625,
+      581
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.057,
+     "box": [
+      7,
+      343,
+      964,
+      1280
+     ]
+    }
+   ],
+   "objectness_top": null
+  },
+  {
+   "model": "google/owlvit-base-patch16",
+   "params_m": 152.8,
+   "image": "street_litter.jpg",
+   "image_size": [
+    1280,
+    960
+   ],
+   "cpu_ms": 6680,
+   "detections": [
+    {
+     "label": "a plastic bottle",
+     "score": 0.464,
+     "box": [
+      835,
+      706,
+      1110,
+      798
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.207,
+     "box": [
+      238,
+      496,
+      362,
+      592
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.143,
+     "box": [
+      189,
+      180,
+      519,
+      355
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.074,
+     "box": [
+      628,
+      372,
+      758,
+      455
+     ]
+    }
+   ],
+   "objectness_top": null
+  },
+  {
+   "model": "google/owlv2-base-patch16-ensemble",
+   "params_m": 155.0,
+   "image": "bottle_can_paper.jpg",
+   "image_size": [
+    1280,
+    853
+   ],
+   "cpu_ms": 13888,
+   "detections": [
+    {
+     "label": "an aluminium can",
+     "score": 0.82,
+     "box": [
+      741,
+      267,
+      1059,
+      717
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.708,
+     "box": [
+      597,
+      518,
+      869,
+      797
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.701,
+     "box": [
+      317,
+      41,
+      572,
+      768
+     ]
+    },
+    {
+     "label": "a potted plant",
+     "score": 0.578,
+     "box": [
+      2,
+      2,
+      403,
+      469
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.485,
+     "box": [
+      -4,
+      398,
+      1260,
+      848
+     ]
+    },
+    {
+     "label": "a wall",
+     "score": 0.276,
+     "box": [
+      -1,
+      -2,
+      1262,
+      415
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.244,
+     "box": [
+      29,
+      229,
+      295,
+      460
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.204,
+     "box": [
+      623,
+      591,
+      875,
+      795
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.186,
+     "box": [
+      605,
+      523,
+      818,
+      710
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.156,
+     "box": [
+      613,
+      519,
+      755,
+      596
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.142,
+     "box": [
+      15,
+      445,
+      1276,
+      1285
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.116,
+     "box": [
+      602,
+      537,
+      863,
+      798
+     ]
+    },
+    {
+     "label": "an aluminium can",
+     "score": 0.109,
+     "box": [
+      746,
+      267,
+      935,
+      385
+     ]
+    },
+    {
+     "label": "a potted plant",
+     "score": 0.106,
+     "box": [
+      0,
+      0,
+      404,
+      285
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.105,
+     "box": [
+      689,
+      685,
+      876,
+      792
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.099,
+     "box": [
+      762,
+      609,
+      880,
+      787
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.088,
+     "box": [
+      618,
+      682,
+      789,
+      796
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.087,
+     "box": [
+      317,
+      325,
+      570,
+      762
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.075,
+     "box": [
+      720,
+      601,
+      874,
+      792
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.061,
+     "box": [
+      591,
+      508,
+      1033,
+      798
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.06,
+     "box": [
+      628,
+      618,
+      829,
+      721
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.06,
+     "box": [
+      11,
+      867,
+      1267,
+      1270
+     ]
+    }
+   ],
+   "objectness_top": [
+    {
+     "objectness": 0.634,
+     "box": [
+      741,
+      267,
+      1059,
+      717
+     ]
+    },
+    {
+     "objectness": 0.527,
+     "box": [
+      317,
+      41,
+      572,
+      768
+     ]
+    },
+    {
+     "objectness": 0.444,
+     "box": [
+      2,
+      2,
+      403,
+      469
+     ]
+    },
+    {
+     "objectness": 0.362,
+     "box": [
+      373,
+      41,
+      507,
+      121
+     ]
+    },
+    {
+     "objectness": 0.362,
+     "box": [
+      -4,
+      398,
+      1260,
+      848
+     ]
+    },
+    {
+     "objectness": 0.332,
+     "box": [
+      597,
+      518,
+      869,
+      797
+     ]
+    },
+    {
+     "objectness": 0.278,
+     "box": [
+      29,
+      229,
+      295,
+      460
+     ]
+    },
+    {
+     "objectness": 0.195,
+     "box": [
+      317,
+      325,
+      570,
+      762
+     ]
+    }
+   ]
+  },
+  {
+   "model": "google/owlv2-base-patch16-ensemble",
+   "params_m": 155.0,
+   "image": "desk_ewaste.jpg",
+   "image_size": [
+    1280,
+    853
+   ],
+   "cpu_ms": 13879,
+   "detections": [
+    {
+     "label": "a mobile phone",
+     "score": 0.726,
+     "box": [
+      141,
+      153,
+      367,
+      478
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.653,
+     "box": [
+      787,
+      453,
+      1207,
+      767
+     ]
+    },
+    {
+     "label": "a newspaper",
+     "score": 0.569,
+     "box": [
+      139,
+      457,
+      726,
+      810
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.398,
+     "box": [
+      6,
+      2,
+      1276,
+      856
+     ]
+    },
+    {
+     "label": "a spray can",
+     "score": 0.249,
+     "box": [
+      894,
+      149,
+      1066,
+      397
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.168,
+     "box": [
+      466,
+      274,
+      497,
+      297
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.168,
+     "box": [
+      472,
+      260,
+      591,
+      362
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.156,
+     "box": [
+      453,
+      298,
+      483,
+      322
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.138,
+     "box": [
+      898,
+      256,
+      1012,
+      399
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.096,
+     "box": [
+      709,
+      178,
+      763,
+      199
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.094,
+     "box": [
+      454,
+      269,
+      607,
+      366
+     ]
+    },
+    {
+     "label": "a light bulb",
+     "score": 0.078,
+     "box": [
+      951,
+      149,
+      1069,
+      270
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.073,
+     "box": [
+      908,
+      257,
+      1011,
+      363
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.06,
+     "box": [
+      896,
+      335,
+      959,
+      397
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.057,
+     "box": [
+      569,
+      323,
+      610,
+      357
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.056,
+     "box": [
+      25,
+      868,
+      1282,
+      1263
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.051,
+     "box": [
+      1012,
+      148,
+      1040,
+      160
+     ]
+    }
+   ],
+   "objectness_top": [
+    {
+     "objectness": 0.542,
+     "box": [
+      141,
+      153,
+      367,
+      478
+     ]
+    },
+    {
+     "objectness": 0.487,
+     "box": [
+      787,
+      453,
+      1207,
+      767
+     ]
+    },
+    {
+     "objectness": 0.441,
+     "box": [
+      6,
+      2,
+      1276,
+      856
+     ]
+    },
+    {
+     "objectness": 0.431,
+     "box": [
+      894,
+      149,
+      1066,
+      397
+     ]
+    },
+    {
+     "objectness": 0.405,
+     "box": [
+      139,
+      457,
+      726,
+      810
+     ]
+    },
+    {
+     "objectness": 0.363,
+     "box": [
+      472,
+      260,
+      591,
+      362
+     ]
+    },
+    {
+     "objectness": 0.219,
+     "box": [
+      418,
+      97,
+      750,
+      393
+     ]
+    },
+    {
+     "objectness": 0.205,
+     "box": [
+      797,
+      445,
+      859,
+      508
+     ]
+    }
+   ]
+  },
+  {
+   "model": "google/owlv2-base-patch16-ensemble",
+   "params_m": 155.0,
+   "image": "kitchen_mixed.jpg",
+   "image_size": [
+    960,
+    1280
+   ],
+   "cpu_ms": 14128,
+   "detections": [
+    {
+     "label": "a cardboard box",
+     "score": 0.668,
+     "box": [
+      243,
+      768,
+      710,
+      1213
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.521,
+     "box": [
+      590,
+      401,
+      943,
+      678
+     ]
+    },
+    {
+     "label": "a glass jar",
+     "score": 0.494,
+     "box": [
+      327,
+      379,
+      513,
+      663
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.489,
+     "box": [
+      467,
+      184,
+      613,
+      384
+     ]
+    },
+    {
+     "label": "a battery",
+     "score": 0.473,
+     "box": [
+      512,
+      770,
+      630,
+      814
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.461,
+     "box": [
+      401,
+      261,
+      480,
+      382
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.446,
+     "box": [
+      691,
+      4,
+      825,
+      135
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.404,
+     "box": [
+      300,
+      1,
+      428,
+      183
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.401,
+     "box": [
+      564,
+      -1,
+      736,
+      161
+     ]
+    },
+    {
+     "label": "a glass jar",
+     "score": 0.401,
+     "box": [
+      609,
+      207,
+      685,
+      363
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.374,
+     "box": [
+      201,
+      203,
+      397,
+      511
+     ]
+    },
+    {
+     "label": "a metal tin can",
+     "score": 0.372,
+     "box": [
+      389,
+      2,
+      554,
+      205
+     ]
+    },
+    {
+     "label": "a glass jar",
+     "score": 0.36,
+     "box": [
+      670,
+      167,
+      766,
+      322
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.349,
+     "box": [
+      100,
+      708,
+      380,
+      763
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.329,
+     "box": [
+      655,
+      549,
+      965,
+      789
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.322,
+     "box": [
+      788,
+      0,
+      893,
+      120
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.315,
+     "box": [
+      41,
+      673,
+      196,
+      739
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.315,
+     "box": [
+      19,
+      679,
+      134,
+      959
+     ]
+    },
+    {
+     "label": "a table",
+     "score": 0.311,
+     "box": [
+      1,
+      575,
+      852,
+      1286
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.282,
+     "box": [
+      29,
+      673,
+      379,
+      766
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.28,
+     "box": [
+      135,
+      747,
+      211,
+      910
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.278,
+     "box": [
+      299,
+      1,
+      423,
+      112
+     ]
+    },
+    {
+     "label": "a fruit peel",
+     "score": 0.27,
+     "box": [
+      13,
+      671,
+      380,
+      966
+     ]
+    },
+    {
+     "label": "a plastic container",
+     "score": 0.262,
+     "box": [
+      505,
+      1,
+      587,
+      162
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.256,
+     "box": [
+      701,
+      965,
+      804,
+      1164
+     ]
+    }
+   ],
+   "objectness_top": [
+    {
+     "objectness": 0.646,
+     "box": [
+      13,
+      671,
+      380,
+      966
+     ]
+    },
+    {
+     "objectness": 0.501,
+     "box": [
+      243,
+      768,
+      710,
+      1213
+     ]
+    },
+    {
+     "objectness": 0.468,
+     "box": [
+      512,
+      770,
+      630,
+      814
+     ]
+    },
+    {
+     "objectness": 0.439,
+     "box": [
+      327,
+      379,
+      513,
+      663
+     ]
+    },
+    {
+     "objectness": 0.437,
+     "box": [
+      19,
+      679,
+      134,
+      959
+     ]
+    },
+    {
+     "objectness": 0.421,
+     "box": [
+      201,
+      203,
+      397,
+      511
+     ]
+    },
+    {
+     "objectness": 0.417,
+     "box": [
+      636,
+      580,
+      701,
+      637
+     ]
+    },
+    {
+     "objectness": 0.417,
+     "box": [
+      564,
+      -1,
+      736,
+      161
+     ]
+    }
+   ]
+  },
+  {
+   "model": "google/owlv2-base-patch16-ensemble",
+   "params_m": 155.0,
+   "image": "street_litter.jpg",
+   "image_size": [
+    1280,
+    960
+   ],
+   "cpu_ms": 13922,
+   "detections": [
+    {
+     "label": "an aluminium can",
+     "score": 0.709,
+     "box": [
+      239,
+      499,
+      359,
+      591
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.686,
+     "box": [
+      627,
+      374,
+      758,
+      451
+     ]
+    },
+    {
+     "label": "a plastic bag",
+     "score": 0.651,
+     "box": [
+      190,
+      184,
+      517,
+      360
+     ]
+    },
+    {
+     "label": "a plastic bottle",
+     "score": 0.629,
+     "box": [
+      823,
+      710,
+      1103,
+      790
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.158,
+     "box": [
+      642,
+      378,
+      752,
+      450
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.148,
+     "box": [
+      629,
+      375,
+      662,
+      451
+     ]
+    },
+    {
+     "label": "an aluminium can",
+     "score": 0.119,
+     "box": [
+      242,
+      523,
+      290,
+      586
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.092,
+     "box": [
+      300,
+      224,
+      424,
+      283
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.083,
+     "box": [
+      406,
+      238,
+      487,
+      297
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.083,
+     "box": [
+      368,
+      287,
+      423,
+      362
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.072,
+     "box": [
+      270,
+      500,
+      353,
+      590
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.069,
+     "box": [
+      357,
+      233,
+      494,
+      357
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.069,
+     "box": [
+      1254,
+      521,
+      1279,
+      531
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.064,
+     "box": [
+      629,
+      374,
+      758,
+      452
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.062,
+     "box": [
+      1022,
+      741,
+      1086,
+      786
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.059,
+     "box": [
+      217,
+      213,
+      433,
+      295
+     ]
+    },
+    {
+     "label": "a paper cup",
+     "score": 0.057,
+     "box": [
+      245,
+      518,
+      302,
+      587
+     ]
+    },
+    {
+     "label": "a food wrapper",
+     "score": 0.056,
+     "box": [
+      860,
+      738,
+      951,
+      785
+     ]
+    },
+    {
+     "label": "an aluminium can",
+     "score": 0.055,
+     "box": [
+      240,
+      498,
+      361,
+      593
+     ]
+    },
+    {
+     "label": "crumpled paper",
+     "score": 0.052,
+     "box": [
+      197,
+      187,
+      502,
+      328
+     ]
+    }
+   ],
+   "objectness_top": [
+    {
+     "objectness": 0.459,
+     "box": [
+      627,
+      374,
+      758,
+      451
+     ]
+    },
+    {
+     "objectness": 0.451,
+     "box": [
+      823,
+      710,
+      1103,
+      790
+     ]
+    },
+    {
+     "objectness": 0.448,
+     "box": [
+      239,
+      499,
+      359,
+      591
+     ]
+    },
+    {
+     "objectness": 0.404,
+     "box": [
+      190,
+      184,
+      517,
+      360
+     ]
+    },
+    {
+     "objectness": 0.116,
+     "box": [
+      3,
+      2,
+      1273,
+      940
+     ]
+    },
+    {
+     "objectness": 0.109,
+     "box": [
+      860,
+      738,
+      951,
+      785
+     ]
+    },
+    {
+     "objectness": 0.107,
+     "box": [
+      1254,
+      521,
+      1279,
+      531
+     ]
+    },
+    {
+     "objectness": 0.104,
+     "box": [
+      642,
+      378,
+      752,
+      450
+     ]
+    }
+   ]
+  }
+ ]
+}
