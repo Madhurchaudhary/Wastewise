@@ -1,0 +1,46 @@
+{
+ "variant": "owlv2_640",
+ "model": "google/owlv2-base-patch16-ensemble",
+ "size": 640,
+ "resize": "pad",
+ "n_queries": 72,
+ "onnx_int8_mb": 96.3,
+ "images": [
+  {
+   "image": "bottle_can_paper.jpg",
+   "ms_fp32": 1105,
+   "ms_int8": 622,
+   "max_abs_logit_diff_fp32": 0.0027341842651367188,
+   "top10_logit_diff_int8": 8.221080780029297,
+   "top10_box_diff_int8": 0.2267305850982666,
+   "top10_same_query_int8": 7
+  },
+  {
+   "image": "desk_ewaste.jpg",
+   "ms_fp32": 1056,
+   "ms_int8": 576,
+   "max_abs_logit_diff_fp32": 0.0012273788452148438,
+   "top10_logit_diff_int8": 6.613319396972656,
+   "top10_box_diff_int8": 0.07065808773040771,
+   "top10_same_query_int8": 8
+  },
+  {
+   "image": "kitchen_mixed.jpg",
+   "ms_fp32": 1066,
+   "ms_int8": 583,
+   "max_abs_logit_diff_fp32": 0.0009469985961914062,
+   "top10_logit_diff_int8": 1.7799792289733887,
+   "top10_box_diff_int8": 0.050842106342315674,
+   "top10_same_query_int8": 10
+  },
+  {
+   "image": "street_litter.jpg",
+   "ms_fp32": 1059,
+   "ms_int8": 579,
+   "max_abs_logit_diff_fp32": 0.0014295578002929688,
+   "top10_logit_diff_int8": 13.989286422729492,
+   "top10_box_diff_int8": 0.03979325294494629,
+   "top10_same_query_int8": 7
+  }
+ ]
+}
