@@ -150,13 +150,14 @@ def main() -> None:
                       output_names=["boxes", "class_embeds", "logit_shift", "logit_scale", "objectness"],
                       opset_version=17, do_constant_folding=True)
     int8 = out / "detector.onnx"
-    # Quantise only the ViT encoder. The heads are tiny (~3M params) but very sensitive: the class
-    # embedding is L2-normalised and multiplied by a large learned logit scale, which amplifies
-    # int8 weight error (first attempt: int8-vs-fp32 probability correlation of only 0.6).
+    # Keep the class head fp32 (0.4M params): its embedding is L2-normalised and multiplied by a
+    # large learned logit scale, which amplifies weight error.
     import onnx
     g = onnx.load(str(fp32), load_external_data=False).graph
-    exclude = [n.name for n in g.node if n.op_type in ("MatMul", "Gemm") and "/encoder/" not in n.name]
-    quantize_dynamic(str(fp32), str(int8), weight_type=QuantType.QInt8, per_channel=True,
+    exclude = [n.name for n in g.node if n.op_type in ("MatMul", "Gemm") and "class_head" in n.name]
+    # reduce_range: 7-bit weights avoid u8*s8 accumulator saturation on x86 CPUs without VNNI
+    # (AVX2/AVX-512 runners and serverless hosts); without it results were erratic across sizes.
+    quantize_dynamic(str(fp32), str(int8), weight_type=QuantType.QInt8, per_channel=True, reduce_range=True,
                      op_types_to_quantize=["MatMul", "Gemm"], nodes_to_exclude=exclude)
 
     so = ort.SessionOptions()
@@ -184,6 +185,8 @@ def main() -> None:
         l8 = np_logits(o8[1], o8[2], o8[3], qemb)
         top = np.argsort(-ref_logits.max(1))[:10]
         p32_all, p8_all = 1 / (1 + np.exp(-l32)), 1 / (1 + np.exp(-l8))
+        import platform, subprocess
+        report.setdefault("cpu", subprocess.run("grep -m1 'model name' /proc/cpuinfo; grep -o -m1 'avx512_vnni\\|avx_vnni' /proc/cpuinfo || echo no-vnni", shell=True, capture_output=True, text=True).stdout.strip())
         report["images"].append({
             "image": path.name, "ms_fp32": round(ms32), "ms_int8": round(ms8),
             "max_abs_logit_diff_fp32": float(np.abs(l32 - ref_logits).max()),
@@ -208,7 +211,7 @@ def main() -> None:
         "file": int8.name, "sha256": sha256(int8), "queries_file": "queries.npz",
         "queries_sha256": sha256(out / "queries.npz"),
         "preprocessing": {"size": a.size, "resize": mode, "interpolation": "bicubic", "mean": MEAN, "std": STD},
-        "quantization": "onnxruntime dynamic int8, per-channel MatMul/Gemm weights of the ViT encoder; heads fp32",
+        "quantization": "onnxruntime dynamic int8, per-channel reduce-range MatMul/Gemm weights; class head fp32",
         "export_report": f"ml/reports/detector_export/{variant}/report.json",
     }
     (out / "detector_card.json").write_text(json.dumps(card, indent=1))
