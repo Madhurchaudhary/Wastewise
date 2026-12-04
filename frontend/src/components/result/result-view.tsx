@@ -16,6 +16,7 @@ import { FeedbackForm } from "./feedback-form";
 import { GradcamViewer } from "./gradcam-viewer";
 import { GuidancePanel, UncertainBanner } from "./guidance-panel";
 import { NoticeList, QualityWarnings } from "./notices";
+import { ObjectList, ObjectsOverlay } from "./objects-panel";
 import type { ResultVM } from "./view-model";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/provider";
@@ -26,7 +27,10 @@ export function ResultView({ r }: { r: ResultVM }) {
   const router = useRouter();
   const errMsg = useErrorMessage();
   const [confirm, setConfirm] = useState(false);
+  const [active, setActive] = useState<number | null>(null);
   const color = categoryColor(r.category);
+  const objects = r.objects;
+  const multi = objects.length >= 2;   // one object = same as the whole-photo answer; keep the classic view
 
   async function remove() {
     try {
@@ -40,14 +44,30 @@ export function ResultView({ r }: { r: ResultVM }) {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      {!r.isConfident && <UncertainBanner reasons={r.reasons} />}
+      {!r.isConfident && !multi && <UncertainBanner reasons={r.reasons} />}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <Card>
-          <CardContent className="pt-5"><GradcamViewer imageUrl={r.imageUrl} gradcam={r.gradcam} /></CardContent>
+          <CardContent className="pt-5">
+            <GradcamViewer
+              imageUrl={r.imageUrl}
+              gradcam={r.gradcam}
+              objectsTab={objects.length > 0 ? {
+                label: t.objects.tab.replace("{n}", String(objects.length)),
+                content: <ObjectsOverlay imageUrl={r.imageUrl} objects={objects} active={active} onSelect={setActive} />,
+              } : undefined}
+            />
+          </CardContent>
         </Card>
 
         <div className="space-y-6">
+          {multi && <ObjectList objects={objects} active={active} onSelect={setActive} />}
+          {multi && (
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t.objects.wholePhoto}</h3>
+              <p className="text-xs text-muted-foreground">{t.objects.wholePhotoHelp}</p>
+            </div>
+          )}
           <Card style={{ borderTop: `4px solid ${r.isConfident ? color : "var(--warning)"}` }}>
             <CardContent className="flex flex-wrap items-center gap-5 pt-5">
               <ConfidenceRing value={r.confidence} confident={r.isConfident} color={color} />

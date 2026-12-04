@@ -17,6 +17,18 @@ export interface Guidance {
   safety: BilingualList; common_mistakes: BilingualList; environment: BilingualList;
 }
 
+/** One waste object found in the photo. `box` is [x0, y0, x1, y1] normalised to 0..1 (origin top-left). */
+export interface DetectedObject {
+  index: number; box: [number, number, number, number];
+  category: Category; confidence: number; is_confident: boolean; top_predictions: CategoryProbability[];
+  item: string | null; item_label: Bilingual | null; item_confidence: number | null;
+  detection_score: number; matched_query: string; source_agreement: boolean; guidance: Guidance;
+}
+export interface DetectionSummary {
+  available: boolean; model_name: string | null; model_version: string | null; object_count: number;
+  inference_time_ms: number | null;
+}
+
 export interface PredictionResult {
   id: string; created_at: string;
   predicted_category: Category; confidence: number; is_confident: boolean; uncertainty_reasons: string[];
@@ -26,11 +38,13 @@ export interface PredictionResult {
   guidance: Guidance; notices: Notice[]; quality_warnings: QualityWarning[];
   image_url: string | null; image_saved: boolean; gradcam_image: string | null;
   model_name: string; model_version: string; inference_time_ms: number;
+  objects?: DetectedObject[]; detection?: DetectionSummary;
 }
 
 export interface HistoryItem {
   id: string; created_at: string; predicted_category: Category; predicted_item: string | null;
   confidence: number; is_confident: boolean; recyclable: boolean | null; image_url: string | null; model_version: string;
+  object_count?: number;
 }
 export interface HistoryPage { items: HistoryItem[]; page: number; page_size: number; total: number }
 
@@ -42,6 +56,7 @@ export interface HistoryDetail extends HistoryItem {
   top_predictions: CategoryProbability[]; disposal_instructions: BilingualList; safety_precautions: BilingualList;
   quality_warnings: QualityWarning[]; guidance: Guidance; notices: Notice[]; model_name: string;
   inference_time_ms: number | null; feedback: Feedback | null;
+  objects?: DetectedObject[]; detection?: DetectionSummary;
 }
 
 export interface CategoryCount { category: string; count: number; percentage: number }

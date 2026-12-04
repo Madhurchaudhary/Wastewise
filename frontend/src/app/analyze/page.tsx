@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 import { useAuth } from "@/components/auth-provider";
 import { useErrorMessage } from "@/components/error-state";
-import { stashGradcam } from "@/components/result/view-model";
+import { stashGradcam, stashPreview } from "@/components/result/view-model";
 import { api } from "@/lib/api";
 import { prepareUpload } from "@/lib/image";
 import { useI18n } from "@/lib/i18n/provider";
@@ -51,6 +51,8 @@ export default function AnalyzePage() {
       if (checkFile(upload) === "tooLarge") { setProblem(t.analyze.tooLarge); return; }
       const result = await api.predict(upload);
       stashGradcam(result.id, result.gradcam_image);
+      // Users who opted out of image storage get no signed URL; keep a tab-only preview for the object boxes.
+      if (!result.image_saved && (result.objects?.length ?? 0) > 0) stashPreview(result.id, await toDataUrl(upload));
       try { sessionStorage.setItem(`ww-result-${result.id}`, JSON.stringify({ ...result, gradcam_image: null })); } catch { /* ignore */ }
       router.push(`/result/${result.id}`);
     } catch (e) {
@@ -131,4 +133,13 @@ export default function AnalyzePage() {
       </div>
     </div>
   );
+}
+
+function toDataUrl(blob: Blob): Promise<string | null> {
+  return new Promise((resolve) => {
+    const r = new FileReader();
+    r.onload = () => resolve(typeof r.result === "string" ? r.result : null);
+    r.onerror = () => resolve(null);
+    r.readAsDataURL(blob);
+  });
 }

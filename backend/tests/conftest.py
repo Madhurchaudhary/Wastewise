@@ -91,6 +91,51 @@ def _build_tiny_model(model_dir: Path) -> dict:
     return card
 
 
+# Tiny detector with the SAME interface as backend/model_artifacts/detector/detector.onnx. Its outputs do
+# not depend on the image: 4 patches = plastic bottle (left), aluminium can (right), a near-duplicate of the
+# bottle (must be removed by NMS) and a whole-table box whose best query is a negative (must be dropped).
+DET_QUERIES = [("a plastic bottle", "plastic", "plastic_bottle"), ("an aluminium soda can", "metal", "aluminium_can"),
+               ("crumpled paper", "paper_cardboard", "office_paper"), ("a table", "", "")]
+DET_BOXES = np.array([[0.25, 0.5, 0.2, 0.6], [0.7, 0.55, 0.2, 0.4], [0.26, 0.5, 0.2, 0.58], [0.5, 0.75, 0.98, 0.5]],
+                     np.float32)  # cx, cy, w, h of the padded square input
+
+
+def _build_tiny_detector(model_dir: Path) -> None:
+    import hashlib
+
+    import onnx
+    from onnx import TensorProto, helper, numpy_helper
+
+    d = model_dir / "detector"
+    d.mkdir(parents=True, exist_ok=True)
+    q = np.eye(4, dtype=np.float32)                         # query embeddings = basis vectors
+    ce = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0.995, 0, 0.0998, 0], [0.1, 0, 0, 0.995]], np.float32)
+    consts = {"boxes": DET_BOXES[None], "class_embeds": ce[None],
+              "logit_shift": np.full((1, 4, 1), -0.5, np.float32), "logit_scale": np.full((1, 4, 1), 6.0, np.float32),
+              "objectness": np.zeros((1, 4), np.float32)}
+    nodes = [helper.make_node("ReduceMean", ["pixel_values"], ["m"], keepdims=0),
+             helper.make_node("Mul", ["m", "zero"], ["z"])]
+    inits = [numpy_helper.from_array(np.array(0.0, np.float32), "zero")]
+    outs = []
+    for name, arr in consts.items():
+        inits.append(numpy_helper.from_array(arr, f"{name}_c"))
+        nodes.append(helper.make_node("Add", [f"{name}_c", "z"], [name]))
+        outs.append(helper.make_tensor_value_info(name, TensorProto.FLOAT, list(arr.shape)))
+    g = helper.make_graph(nodes, "tiny_detector",
+                          [helper.make_tensor_value_info("pixel_values", TensorProto.FLOAT, [1, 3, 32, 32])], outs, inits)
+    m = helper.make_model(g, opset_imports=[helper.make_opsetid("", 17)])
+    m.ir_version = 8
+    onnx.checker.check_model(m)
+    onnx.save(m, str(d / "detector.onnx"))
+    np.savez(d / "queries.npz", embeds=q, prompts=np.array([x[0] for x in DET_QUERIES]),
+             categories=np.array([x[1] for x in DET_QUERIES]), items=np.array([x[2] for x in DET_QUERIES]))
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    card = {"name": "tiny-detector", "version": "0.0.1", "file": "detector.onnx", "sha256": sha(d / "detector.onnx"),
+            "queries_file": "queries.npz", "queries_sha256": sha(d / "queries.npz"),
+            "preprocessing": {"size": 32, "resize": "pad", "mean": [0.5, 0.5, 0.5], "std": [0.5, 0.5, 0.5]}}
+    (d / "detector_card.json").write_text(json.dumps(card))
+
+
 # ---------------------------------------------------------------- keys / tokens
 from cryptography.hazmat.primitives.asymmetric import ec  # noqa: E402
 import jwt  # noqa: E402
@@ -119,6 +164,7 @@ def make_token(sub: str, *, exp_in: int = 3600, aud: str = "authenticated", role
 # ---------------------------------------------------------------- environment (before app import)
 MODEL_DIR = Path(tempfile.mkdtemp(prefix="ww_model_"))
 TINY_CARD = _build_tiny_model(MODEL_DIR)
+_build_tiny_detector(MODEL_DIR)
 os.environ.update({
     "ENVIRONMENT": "test", "SUPABASE_URL": SUPABASE_URL, "SUPABASE_ANON_KEY": ANON,
     "SUPABASE_SERVICE_ROLE_KEY": SERVICE, "SUPABASE_JWKS": json.dumps(JWKS), "MODEL_DIR": str(MODEL_DIR),

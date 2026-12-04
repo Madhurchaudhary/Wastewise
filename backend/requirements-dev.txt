@@ -2,3 +2,4 @@
 pytest>=8,<9
 pytest-asyncio>=0.23,<1
 cryptography>=42
+onnx>=1.16,<1.18      # tests build tiny ONNX stand-ins for the classifier and the detector

@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     # bundled (verified against model_card.json checksums). Empty = use the bundled files only.
     model_base_url: str = ""
     confidence_threshold_override: float | None = None
+    # Multi-object detection (OWLv2 B/16 @768 int8 in model_artifacts/detector). Disable to save CPU.
+    detection_enabled: bool = True
 
     # --- rate limiting -------------------------------------------------------------
     predict_rate_per_minute: int = 10

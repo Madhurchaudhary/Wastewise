@@ -38,3 +38,23 @@ def test_gradcam_head_matches_onnx_logits():
     np.testing.assert_allclose(logits, cat_logits[0], rtol=1e-3, atol=1e-3)
     cam = inference.gradcam(m, feats[0], m.card["categories"][int(np.argmax(cat_logits[0]))])
     assert cam.ndim == 2 and np.isfinite(cam).all()
+
+
+@pytest.mark.skipif(not (ART / "detector" / "detector.onnx").exists(), reason="detector not exported yet")
+def test_real_detector_finds_bottle_can_and_paper():
+    """The project owner's photo: plastic bottle, crushed aluminium can and crumpled paper (+ plant, table)."""
+    from PIL import Image
+
+    from app.ml.detector import DetectorRegistry, detect
+    from app.ml.model_loader import ModelRegistry
+    card = json.loads((ART / "detector" / "detector_card.json").read_text())
+    assert hashlib.sha256((ART / "detector" / card["file"]).read_bytes()).hexdigest() == card["sha256"]
+    model = ModelRegistry().load(str(ART))
+    det = DetectorRegistry().load(str(ART))
+    img = Image.open(ART.parents[1] / "ml/detection/fixtures/bottle_can_paper.jpg").convert("RGB")
+    objects, _ = detect(det, model, img)
+    cats = sorted(o.category for o in objects)
+    assert cats == ["metal", "paper_cardboard", "plastic"], [(o.category, o.confidence, o.box) for o in objects]
+    by = {o.category: o for o in objects}
+    assert by["plastic"].box[2] < by["metal"].box[0]          # bottle is left of the can
+    assert by["metal"].confidence > 0.9 and by["metal"].item == "aluminium_can"

@@ -58,6 +58,32 @@ class Guidance(BaseModel):
     environment: BilingualList
 
 
+class DetectedObject(BaseModel):
+    """One waste object found in the photo (multi-object detection)."""
+    index: int = Field(..., description="1-based number shown on the overlay")
+    box: list[float] = Field(..., min_length=4, max_length=4,
+                             description="x0, y0, x1, y1 normalised to [0, 1] (origin top-left)")
+    category: Category
+    confidence: float = Field(..., description="Fused detector + classifier probability of `category`")
+    is_confident: bool
+    top_predictions: list[CategoryProbability]
+    item: str | None
+    item_label: Bilingual | None
+    item_confidence: float | None
+    detection_score: float = Field(..., description="Open-vocabulary detector score of the box")
+    matched_query: str
+    source_agreement: bool = Field(..., description="Detector and classifier agree on the category")
+    guidance: Guidance
+
+
+class DetectionSummary(BaseModel):
+    available: bool = Field(..., description="False when the detector could not be loaded")
+    model_name: str | None = None
+    model_version: str | None = None
+    object_count: int = 0
+    inference_time_ms: float | None = None
+
+
 class PredictionResult(BaseModel):
     id: str
     created_at: datetime
@@ -79,6 +105,9 @@ class PredictionResult(BaseModel):
     model_name: str
     model_version: str
     inference_time_ms: float
+    objects: list[DetectedObject] = Field(default_factory=list,
+                                          description="Every waste object found in the photo (may be empty)")
+    detection: DetectionSummary = Field(default_factory=lambda: DetectionSummary(available=False))
 
 
 class HistoryItem(BaseModel):
@@ -91,6 +120,7 @@ class HistoryItem(BaseModel):
     recyclable: bool | None
     image_url: str | None
     model_version: str
+    object_count: int = 0
 
 
 class HistoryPage(BaseModel):
@@ -109,6 +139,8 @@ class HistoryDetail(HistoryItem):
     notices: list[Notice]
     model_name: str
     inference_time_ms: float | None
+    objects: list[DetectedObject] = Field(default_factory=list)
+    detection: DetectionSummary = Field(default_factory=lambda: DetectionSummary(available=False))
     feedback: "FeedbackOut | None" = None
 
 

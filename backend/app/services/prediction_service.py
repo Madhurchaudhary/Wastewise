@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from ..config import Settings
 from ..database.supabase_client import SupabaseError, SupabaseGateway, pg_eq
 from ..ml import inference
+from ..ml.detector import detect, detector_registry
 from ..ml.model_loader import LoadedModel
 from ..utils.security import AuthUser
 from . import image_service, knowledge
@@ -18,7 +19,36 @@ from . import image_service, knowledge
 log = logging.getLogger("wastewise.predict")
 
 
-def _infer(model: LoadedModel, img: Image.Image, threshold_override: float | None):
+def enrich_objects(objects: list[dict]) -> list[dict]:
+    """Stored/raw detections -> API objects (numbered, with bilingual item label and guidance)."""
+    out = []
+    for i, o in enumerate(objects, start=1):
+        out.append({**o, "index": i, "item_label": knowledge.item_label(o.get("item")),
+                    "guidance": knowledge.guidance_for(o["category"])})
+    return out
+
+
+def detection_summary(meta: dict | None, n: int) -> dict:
+    meta = meta or {}
+    return {"available": bool(meta.get("available")), "model_name": meta.get("model_name"),
+            "model_version": meta.get("model_version"), "object_count": n,
+            "inference_time_ms": meta.get("inference_time_ms")}
+
+
+def _detect(model: LoadedModel, img: Image.Image, model_dir: str) -> tuple[list[dict], dict]:
+    det = detector_registry.load(model_dir)
+    if det is None:
+        return [], {"available": False}
+    try:
+        objs, ms = detect(det, model, img)
+    except Exception:  # detection is additive; never fail the whole prediction because of it
+        log.exception("multi-object detection failed")
+        return [], {"available": False}
+    return [o.to_dict() for o in objs], {"available": True, "model_name": det.name,
+                                         "model_version": det.version, "inference_time_ms": ms}
+
+
+def _infer(model: LoadedModel, img: Image.Image, threshold_override: float | None, model_dir: str = ""):
     """CPU-bound part: runs in a worker thread so the event loop stays responsive."""
     res = inference.predict(model, img, threshold_override)
     cam_url = None
@@ -28,7 +58,8 @@ def _infer(model: LoadedModel, img: Image.Image, threshold_override: float | Non
     except Exception:  # Grad-CAM is an explanation aid; never fail the prediction because of it
         log.exception("grad-cam failed")
     warnings = image_service.quality_warnings(img)
-    return res, cam_url, warnings
+    objects, det_meta = _detect(model, img, model_dir) if model_dir else ([], {"available": False})
+    return res, cam_url, warnings, objects, det_meta
 
 
 async def _user_wants_images_saved(gw: SupabaseGateway, user: AuthUser) -> bool:
@@ -42,7 +73,9 @@ async def _user_wants_images_saved(gw: SupabaseGateway, user: AuthUser) -> bool:
 
 async def create_prediction(gw: SupabaseGateway, settings: Settings, model: LoadedModel, user: AuthUser,
                             img: Image.Image) -> dict:
-    res, cam_url, warnings = await run_in_threadpool(_infer, model, img, settings.confidence_threshold_override)
+    res, cam_url, warnings, objects, det_meta = await run_in_threadpool(
+        _infer, model, img, settings.confidence_threshold_override,
+        settings.model_dir if settings.detection_enabled else "")
 
     prediction_id = str(uuid.uuid4())
     now = datetime.now(timezone.utc)
@@ -72,6 +105,8 @@ async def create_prediction(gw: SupabaseGateway, settings: Settings, model: Load
         "model_name": model.name,
         "model_version": model.version,
         "inference_time_ms": res.inference_time_ms,
+        "detections": objects,
+        "detection_meta": det_meta,
     }
     try:
         saved = await gw.insert(user.token, "predictions", row)
@@ -109,4 +144,6 @@ async def create_prediction(gw: SupabaseGateway, settings: Settings, model: Load
         "model_name": model.name,
         "model_version": model.version,
         "inference_time_ms": res.inference_time_ms,
+        "objects": enrich_objects(objects),
+        "detection": detection_summary(det_meta, len(objects)),
     }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AlertTriangle, ImageOff } from "lucide-react";
+import { AlertTriangle, ImageOff, Layers } from "lucide-react";
 import { CategoryIcon, categoryColor } from "@/components/category-icon";
 import { useI18n } from "@/lib/i18n/provider";
 import { itemLabel } from "@/lib/knowledge";
@@ -23,6 +23,11 @@ export function HistoryCard({ item }: { item: HistoryItem }) {
         <span className="absolute left-2 top-2 rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ backgroundColor: item.is_confident ? categoryColor(item.predicted_category) : "#b45309" }}>
           {pct(item.confidence)}
         </span>
+        {(item.object_count ?? 0) >= 2 && (
+          <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-xs font-semibold text-white" data-testid="object-count">
+            <Layers className="h-3 w-3" aria-hidden />{t.objects.count.replace("{n}", String(item.object_count))}
+          </span>
+        )}
       </div>
       <div className="flex items-start gap-3 p-3">
         <CategoryIcon category={item.predicted_category} boxed className="h-9 w-9 shrink-0" />

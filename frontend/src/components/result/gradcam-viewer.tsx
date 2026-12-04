@@ -6,17 +6,23 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/lib/i18n/provider";
 
 /* eslint-disable @next/next/no-img-element -- signed Supabase URLs and data: URLs are not optimisable */
-export function GradcamViewer({ imageUrl, gradcam }: { imageUrl: string | null; gradcam: string | null }) {
+export function GradcamViewer({ imageUrl, gradcam, objectsTab }: {
+  imageUrl: string | null; gradcam: string | null;
+  /** Optional first tab (multi-object overlay). */
+  objectsTab?: { label: string; content: React.ReactNode };
+}) {
   const { t } = useI18n();
-  const [tab, setTab] = useState(gradcam ? "heatmap" : "original");
+  const [tab, setTab] = useState(objectsTab ? "objects" : gradcam ? "heatmap" : "original");
   const frame = "aspect-square w-full overflow-hidden rounded-lg border bg-muted";
   return (
     <div>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
+          {objectsTab && <TabsTrigger value="objects">{objectsTab.label}</TabsTrigger>}
           <TabsTrigger value="heatmap">{t.result.heatmap}</TabsTrigger>
           <TabsTrigger value="original">{t.result.original}</TabsTrigger>
         </TabsList>
+        {objectsTab && <TabsContent value="objects">{objectsTab.content}</TabsContent>}
         <TabsContent value="heatmap">
           {gradcam ? (
             <figure>

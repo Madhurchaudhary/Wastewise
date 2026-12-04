@@ -149,6 +149,15 @@ Selection uses validation macro-F1 only; test numbers are reported for informati
 
 The API image needs only `onnxruntime` + NumPy + Pillow, not PyTorch.
 
+## 8b. Multi-object detection
+
+An OWLv2 B/16 open-vocabulary detector (Apache-2.0) is exported to int8 ONNX at 768 px by
+`ml/detection/export_owlvit.py`. The export runs in the `detector-export` GitHub workflow, because the model weights
+cannot be downloaded from the dev sandbox. The detector localises objects using 58 waste text queries and 14 negative
+ones. Each box is labelled by fusing the detector's category scores (0.8) with the classifier on the crop (0.2).
+Selection, the int8 export details and the fixture evaluation are in `ml/reports/detector_eval.md`; reproduce them with
+`python -m ml.detection.evaluate_fixtures` and `python -m ml.detection.render_examples`.
+
 ## 9. Known limitations
 
 - **Hazardous = aerosol cans only.** Paint, chemicals, medicines, thermometers and similar items are not in any public dataset that was found, so the model cannot recognise them. The waste guide covers them in text.

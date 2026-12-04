@@ -4,13 +4,14 @@
 
 Samsung Innovation Campus capstone project.
 
-Upload a photo of a single waste item and WasteWise will:
+Upload a photo of a waste item (or several) and WasteWise will:
 
 1. **Classify it** into one of 7 categories with a fine-tuned CNN served through ONNX Runtime: organic, paper & cardboard, plastic, metal, glass, e-waste and hazardous.
 2. **Report calibrated confidence.** Confidence is temperature-scaled. Uncertain or out-of-scope photos are **rejected**, not force-labelled.
-3. **Show a Grad-CAM heat-map** of the pixels that drove the decision.
-4. **Explain disposal for India.** This covers bin colour, the SWM Rules 2016, E-Waste Rules 2022 and BMW guidance, and dos and don'ts. Guidance is in **English and हिन्दी**.
-5. **Save the result** to a private, per-user history with analytics. This uses Supabase Auth, Postgres with Row Level Security and private Storage.
+3. **Detect several objects in one photo.** Each detected object gets a numbered box, its own category, a confidence and bin guidance. For example, a bottle, a paper ball and a can come back as *plastic*, *paper* and *metal*. This uses an open-vocabulary OWLv2 detector (int8 ONNX) fused with the classifier. See [`ml/reports/detector_eval.md`](ml/reports/detector_eval.md).
+4. **Show a Grad-CAM heat-map** of the pixels that drove the decision.
+5. **Explain disposal for India.** This covers bin colour, the SWM Rules 2016, E-Waste Rules 2022 and BMW guidance, and dos and don'ts. Guidance is in **English and हिन्दी**.
+6. **Save the result** to a private, per-user history with analytics. This uses Supabase Auth, Postgres with Row Level Security and private Storage.
 
 > No metric in this repository is hand-typed. Every number comes from code in `ml/src` and is stored under `ml/reports/`. The API never returns mock predictions: if the model is not loaded, `/predict` returns `503`.
 
@@ -165,7 +166,13 @@ The notebooks in `ml/notebooks/` (01 dataset exploration, 02 training, 03 evalua
 
 ## Known limitations
 
-- The model expects **one item per photo**. With several items in one photo it reports the most dominant one.
+- **Multi-object detection is experimental.**
+  - It was checked on only 17 boxed objects in 4 photos (3 of them synthetic), so it has no benchmark-grade metric.
+  - Small items (e.g. an AA battery) can be missed.
+  - Kitchen steel containers can show up as metal waste.
+  - Clear plastic vs glass bottles is still the hardest case.
+  - It adds about 2.5 s of CPU time per photo.
+- The whole-photo label is still a single label. With several items it describes the dominant one; the per-object list covers the rest.
 - **Hazardous detection covers aerosol cans only.** The training data contains no other hazardous items, such as paint, chemicals, medicines or sharps. The Waste Guide covers these in text.
 - Clear PET bottles and crumpled paper are the hardest cases.
 - Rate limiting is in memory, so it is per instance on serverless.

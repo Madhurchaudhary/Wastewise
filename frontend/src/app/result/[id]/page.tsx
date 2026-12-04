@@ -4,7 +4,7 @@ import { use, useCallback, useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { ErrorState } from "@/components/error-state";
 import { ResultView } from "@/components/result/result-view";
-import { fromDetail, fromPrediction, readGradcam, type ResultVM } from "@/components/result/view-model";
+import { fromDetail, fromPrediction, readGradcam, readPreview, type ResultVM } from "@/components/result/view-model";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/provider";
@@ -22,13 +22,15 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
     if (fresh) {
       try {
         const p = JSON.parse(fresh) as PredictionResult;
-        setVm({ ...fromPrediction(p), gradcam: readGradcam(id) });
+        const vm = fromPrediction(p);
+        setVm({ ...vm, gradcam: readGradcam(id), imageUrl: vm.imageUrl ?? readPreview(id) });
         return;
       } catch { /* fall through to the API */ }
     }
     try {
       const d = await api.historyDetail(id);
-      setVm(fromDetail(d, readGradcam(id)));
+      const vm = fromDetail(d, readGradcam(id));
+      setVm({ ...vm, imageUrl: vm.imageUrl ?? readPreview(id) });
     } catch (e) {
       setError(e);
     }

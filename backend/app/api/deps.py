@@ -8,6 +8,7 @@ from fastapi import Depends, HTTPException, Request, status
 
 from ..config import Settings, get_settings
 from ..database.supabase_client import SupabaseGateway
+from ..ml.detector import detector_registry
 from ..ml.model_loader import LoadedModel, registry
 from ..utils.rate_limit import client_key, limiter
 from ..utils.security import AuthUser, get_current_user
@@ -25,6 +26,8 @@ def ensure_model_loaded(settings: Settings) -> None:
     with _init_lock:
         if registry.model is None and not _model_attempted:
             registry.load(settings.model_dir, settings.model_base_url)
+            if settings.detection_enabled:   # warm the detector in the same cold start (never fatal)
+                detector_registry.load(settings.model_dir)
             _model_attempted = True
 
 

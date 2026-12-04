@@ -11,6 +11,9 @@ class HealthResponse(BaseModel):
     model_version: str | None
     supabase_configured: bool
     environment: str
+    detector_loaded: bool = False          # multi-object detection (optional; classification works without it)
+    detector_name: str | None = None
+    detector_error: str | None = None
 
 
 class ModelInfo(BaseModel):

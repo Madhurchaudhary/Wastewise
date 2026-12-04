@@ -25,4 +25,18 @@ describe("result view-model", () => {
     expect(vm.itemLabel?.en).toBe("Plastic bottle");
     expect(vm.gradcam).toBeNull();
   });
+  it("carries detected objects from /predict and history, defaulting to none for old records", () => {
+    const obj = { index: 1, box: [0.1, 0.2, 0.4, 0.9], category: "plastic", confidence: 0.8, is_confident: true,
+      top_predictions: [{ category: "plastic", probability: 0.8 }], item: "plastic_bottle", item_label: null,
+      item_confidence: 0.5, detection_score: 0.6, matched_query: "a plastic bottle", source_agreement: true, guidance: g };
+    const p = fromPrediction({ ...base, uncertainty_reasons: [], objects: [obj],
+      detection: { available: true, model_name: "owlv2-waste", model_version: "1.0.0", object_count: 1, inference_time_ms: 900 } } as unknown as PredictionResult);
+    expect(p.objects).toHaveLength(1);
+    expect(p.objects[0].box).toEqual([0.1, 0.2, 0.4, 0.9]);
+    expect(p.detectionAvailable).toBe(true);
+    const old = fromDetail({ ...base, disposal_instructions: { en: [], hi: [] }, safety_precautions: { en: [], hi: [] },
+      model_name: "m", inference_time_ms: null, feedback: null } as unknown as HistoryDetail);
+    expect(old.objects).toEqual([]);
+    expect(old.detectionAvailable).toBe(false);
+  });
 });

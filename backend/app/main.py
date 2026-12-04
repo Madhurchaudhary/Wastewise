@@ -20,6 +20,7 @@ from .api.deps import mark_model_attempted
 from .api.v1 import analytics, history, predict, system
 from .config import get_settings
 from .database.supabase_client import SupabaseError, SupabaseGateway
+from .ml.detector import detector_registry
 from .ml.model_loader import registry
 
 settings = get_settings()
@@ -32,6 +33,8 @@ log = logging.getLogger("wastewise")
 async def lifespan(app: FastAPI):
     s = get_settings()
     await run_in_threadpool(registry.load, s.model_dir, s.model_base_url)   # load the model exactly once per process
+    if s.detection_enabled:
+        await run_in_threadpool(detector_registry.load, s.model_dir)        # optional; failure only disables it
     mark_model_attempted()
     http = httpx.AsyncClient(timeout=httpx.Timeout(15.0, connect=5.0),
                              limits=httpx.Limits(max_connections=50, max_keepalive_connections=20))

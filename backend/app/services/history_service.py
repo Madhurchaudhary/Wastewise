@@ -8,8 +8,9 @@ from ..database.supabase_client import SupabaseError, SupabaseGateway, pg_eq
 from ..utils.security import AuthUser
 from ..utils.validators import is_owned_storage_path
 from . import knowledge
+from .prediction_service import detection_summary, enrich_objects
 
-LIST_COLUMNS = "id,created_at,predicted_category,predicted_class,confidence_score,is_confident,recyclable,image_path,model_version"
+LIST_COLUMNS = "id,created_at,predicted_category,predicted_class,confidence_score,is_confident,recyclable,image_path,model_version,object_count"
 SORTS = {"newest": "created_at.desc", "oldest": "created_at.asc",
          "confidence_desc": "confidence_score.desc,created_at.desc",
          "confidence_asc": "confidence_score.asc,created_at.desc"}
@@ -25,6 +26,7 @@ def _item(row: dict, urls: dict[str, str]) -> dict:
         "predicted_item": row.get("predicted_class"), "confidence": row["confidence_score"],
         "is_confident": row["is_confident"], "recyclable": row.get("recyclable"),
         "image_url": urls.get(row.get("image_path") or ""), "model_version": row["model_version"],
+        "object_count": row.get("object_count") or 0,
     }
 
 
@@ -75,6 +77,8 @@ async def get_detail(gw: SupabaseGateway, settings: Settings, user: AuthUser, pr
         "notices": knowledge.notices_for(row["predicted_category"], row["is_confident"], top_cats,
                                          row.get("predicted_class")),
         "model_name": row["model_name"], "inference_time_ms": row.get("inference_time_ms"),
+        "objects": enrich_objects(row.get("detections") or []),
+        "detection": detection_summary(row.get("detection_meta"), len(row.get("detections") or [])),
         "feedback": fb_rows[0] if fb_rows else None,
     })
     return detail
